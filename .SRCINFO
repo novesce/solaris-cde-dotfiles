@@ -1,0 +1,39 @@
+pkgbase = solaris-cde-dotfiles
+	pkgdesc = Solaris CDE appearance, Front Panel and app themes for Plasma 6
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/novesce/solaris-cde-dotfiles
+	install = solaris-cde-dotfiles.install
+	arch = any
+	license = GPL-2.0-or-later
+	license = LGPL-2.1-or-later
+	license = custom:font-notices
+	license = custom:wallpaper
+	depends = plasma-desktop>=6.8
+	depends = plasma-workspace>=6.8
+	depends = aurorae>=6.8
+	depends = plasma5support
+	depends = plasma-systemmonitor
+	depends = systemsettings
+	depends = kde-cli-tools
+	depends = dolphin
+	depends = kate
+	depends = konsole
+	depends = qt6-tools
+	depends = python
+	depends = procps-ng
+	depends = util-linux
+	depends = xorg-fonts-75dpi
+	depends = xorg-fonts-100dpi
+	depends = xorg-fonts-misc
+	optdepends = plasma-login-manager: greeter palette and wallpaper support
+	optdepends = sddm: alternate greeter with Breeze wallpaper support
+	optdepends = sudo: apply greeter settings from the desktop setup
+	optdepends = print-manager: printer control in the Front Panel
+	optdepends = vivaldi: apply the included browser theme
+	optdepends = spotify: use the included Spotify theme
+	optdepends = spicetify-cli: apply the Spotify theme
+	options = !strip
+	options = !debug
+
+pkgname = solaris-cde-dotfiles

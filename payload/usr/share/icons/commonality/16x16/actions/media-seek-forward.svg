@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="16"
+   height="16"
+   viewBox="0 0 16 16"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="media-seek-forward.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="true"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     showborder="false"
+     inkscape:zoom="25.156812"
+     inkscape:cx="6.101727"
+     inkscape:cy="7.950133"
+     inkscape:current-layer="layer1"
+     showgrid="true"
+     showguides="true">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="1"
+       spacingy="1"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+    <sodipodi:guide
+       position="23,16"
+       orientation="0,-1"
+       id="guide1"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="24,6"
+       orientation="0,-1"
+       id="guide2"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="11,10"
+       orientation="1,0"
+       id="guide3"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       sodipodi:type="star"
+       style="fill:#000000;stroke:none;stroke-width:2.135;stroke-linecap:square;stroke-linejoin:round"
+       id="path2"
+       inkscape:flatsided="true"
+       sodipodi:sides="3"
+       sodipodi:cx="-13.674229"
+       sodipodi:cy="7.7116289"
+       sodipodi:r1="5.9647193"
+       sodipodi:r2="2.9823596"
+       sodipodi:arg1="0"
+       sodipodi:arg2="1.0471976"
+       inkscape:rounded="-3.469447e-18"
+       inkscape:randomized="0"
+       d="m -7.7095094,7.7116289 -8.9470786,5.1655981 0,-10.3311965 z"
+       inkscape:transform-center-x="-1.4911799"
+       transform="matrix(1,0,0,0.96794206,51.709509,-18.46441)" />
+    <g
+       id="g1"
+       transform="matrix(-1,0,0,1,16,0)">
+      <rect
+         style="fill:#000000;stroke-width:1.68787;stroke-linecap:square;stroke-linejoin:round"
+         id="rect1"
+         width="3"
+         height="10"
+         x="11"
+         y="3" />
+      <path
+         sodipodi:type="star"
+         style="fill:#000000;stroke-width:2.135;stroke-linecap:square;stroke-linejoin:round"
+         id="path1"
+         inkscape:flatsided="true"
+         sodipodi:sides="3"
+         sodipodi:cx="-8"
+         sodipodi:cy="6"
+         sodipodi:r1="4"
+         sodipodi:r2="2"
+         sodipodi:arg1="0"
+         sodipodi:arg2="1.0471976"
+         inkscape:rounded="-3.469447e-18"
+         inkscape:randomized="0"
+         d="m -4,6 -6,3.4641016 0,-6.9282032 z"
+         inkscape:transform-center-x="-1.3333332"
+         transform="matrix(1.3333333,0,0,1.4433757,15.333333,-0.66025403)" />
+    </g>
+  </g>
+</svg>

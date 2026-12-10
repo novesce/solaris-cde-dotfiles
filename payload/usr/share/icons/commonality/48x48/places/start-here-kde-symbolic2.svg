@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="48"
+   height="48"
+   viewBox="0 0 48 48"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="start-here-kde-symbolic.svg"
+   inkscape:export-filename="icons/NsCDE/22x22/apps/brightness-high.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#cfcfcf"
+     bordercolor="#111111"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     inkscape:zoom="26.688797"
+     inkscape:cx="11.727767"
+     inkscape:cy="32.391869"
+     inkscape:current-layer="layer1"
+     showgrid="true"
+     showguides="true">
+    <inkscape:grid
+       id="grid3"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="1"
+       spacingy="1"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14902"
+       empspacing="5"
+       dotted="false"
+       gridanglex="30"
+       gridanglez="30"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <style
+       id="current-color-scheme"
+       type="text/css">
+      .ColorScheme-Text {
+      }
+      .ColorScheme-Background{
+      }
+      .ColorScheme-Highlight{
+      color:#993399;
+      }
+      .ColorScheme-ViewText {
+      }
+      .ColorScheme-ViewBackground{
+      }
+      .ColorScheme-ViewHover {
+      }
+      .ColorScheme-ViewFocus{
+      }
+      .ColorScheme-ButtonText {
+      }
+      .ColorScheme-ButtonBackground{
+      }
+      .ColorScheme-ButtonHover {
+      }
+      .ColorScheme-ButtonFocus{
+      }
+    </style>
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g2"
+       transform="matrix(0.884736,0,0,0.884736,3.8628033,85.925765)"
+       style="opacity:0.2">
+      <path
+         style="fill:none;stroke:#000000;stroke-width:7;stroke-dasharray:none;stroke-opacity:1"
+         d="m 19.974238,7.9923289 18,14.0000001 -12,12"
+         id="path1"
+         class="ColorScheme-Highlight"
+         sodipodi:nodetypes="ccc" />
+      <path
+         style="fill:#000000;stroke:#000000;stroke-width:7;stroke-dasharray:none;stroke-opacity:1"
+         d="M 5.9742382,40.492329 H 23.974239"
+         id="path2"
+         class="ColorScheme-Highlight" />
+      <circle
+         style="fill:#000000;stroke:none;stroke-width:6.99999;stroke-dasharray:none;stroke-opacity:1"
+         id="circle2"
+         cx="14.974238"
+         cy="22.492329"
+         r="4.5"
+         class="ColorScheme-Highlight" />
+    </g>
+    <g
+       id="g4"
+       transform="translate(-98.252605,0.00767291)"
+       style="opacity:0.13">
+      <path
+         style="fill:none;stroke:#ffffff;stroke-width:7;stroke-dasharray:none;stroke-opacity:1"
+         d="m 19.974238,7.9923289 18,14.0000001 -12,12"
+         id="path3"
+         class="ColorScheme-Highlight"
+         sodipodi:nodetypes="ccc" />
+      <path
+         style="fill:#000000;stroke:#ffffff;stroke-width:7;stroke-dasharray:none;stroke-opacity:1"
+         d="M 5.9742382,40.492329 H 23.974239"
+         id="path4"
+         class="ColorScheme-Highlight" />
+      <circle
+         style="fill:#ffffff;stroke:none;stroke-width:6.99999;stroke-dasharray:none;stroke-opacity:1"
+         id="circle4"
+         cx="14.974238"
+         cy="22.492329"
+         r="4.5"
+         class="ColorScheme-Highlight" />
+    </g>
+    <path
+       style="fill:none;stroke:currentColor;stroke-width:6.19315;stroke-dasharray:none;stroke-opacity:1"
+       d="M 22.753937,9.9309581 40.314717,22.000331 28.062353,32.934095"
+       id="path5"
+       class="ColorScheme-Highlight"
+       sodipodi:nodetypes="ccc" />
+    <circle
+       style="fill:currentColor;stroke:none;stroke-width:6.19314;stroke-dasharray:none;stroke-opacity:1"
+       id="path7"
+       cx="15.5"
+       cy="22.000004"
+       r="4.5"
+       class="ColorScheme-Highlight" />
+    <rect
+       style="opacity:1;fill:currentColor;stroke:none;stroke-width:1.00889;stroke-opacity:1"
+       id="rect9"
+       width="19"
+       height="5.9999981"
+       x="6"
+       y="34"
+       class="ColorScheme-Highlight" />
+  </g>
+</svg>

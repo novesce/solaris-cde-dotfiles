@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if (( EUID != 0 )); then
+    printf '%s\n' 'Run this greeter setup with sudo solaris-cde-login.' >&2
+    exit 1
+fi
+
+wallpaper=/usr/share/wallpapers/SolarisCDE/contents/images/Patchouli.jpg
+backup=/var/lib/solaris-cde/original-greeter
+active=$(systemctl show --property=Id --value display-manager.service)
+if [[ "$active" != plasmalogin.service && "$active" != sddm.service ]]; then
+    printf 'Unsupported display manager: %s\n' "${active:-none}" >&2
+    exit 1
+fi
+install -d -m 0700 "$backup"
+
+backup_file() {
+    if [[ -f "$1" && ! -e "$backup/$2" ]]; then
+        cp -L -- "$1" "$backup/$2"
+    fi
+}
+
+if [[ "$active" == plasmalogin.service ]]; then
+    greeter_home=$(getent passwd plasmalogin | cut -d: -f6)
+    if [[ "$greeter_home" != /var/lib/plasmalogin ]]; then
+        printf '%s\n' 'The Plasma Login Manager account has an unexpected home directory.' >&2
+        exit 1
+    fi
+    config=/etc/plasmalogin.conf
+    backup_file "$config" plasmalogin.conf
+    if [[ ! -e "$config" ]]; then install -m 0644 /dev/null "$config"; fi
+    backup_file "$greeter_home/.config/kdeglobals" plasmalogin-kdeglobals
+    kwriteconfig6 --file "$config" --group Greeter --key WallpaperPluginId org.kde.image
+    kwriteconfig6 --file "$config" --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file://$wallpaper"
+
+    runuser -u plasmalogin -- mkdir -p "$greeter_home/.config"
+    set_color() {
+        runuser -u plasmalogin -- kwriteconfig6 --file "$greeter_home/.config/kdeglobals" --group "$1" --key "$2" "$3"
+    }
+    set_color General font 'B&H Lucida,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
+    set_color General AccentColor '178,77,122'
+    set_color Colors:Complementary BackgroundNormal '151,147,181'
+    set_color Colors:Complementary BackgroundAlternate '141,173,199'
+    set_color Colors:Complementary ForegroundNormal '25,24,35'
+    set_color Colors:Complementary ForegroundInactive '52,52,71'
+    set_color Colors:Complementary DecorationFocus '113,38,76'
+    set_color Colors:Complementary DecorationHover '99,99,156'
+    set_color Colors:View BackgroundNormal '255,247,233'
+    set_color Colors:View ForegroundNormal '25,24,35'
+    set_color Colors:Button BackgroundNormal '141,173,199'
+    set_color Colors:Button ForegroundNormal '25,24,35'
+    set_color Colors:Selection BackgroundNormal '148,57,100'
+    set_color Colors:Selection ForegroundNormal '255,247,233'
+else
+    theme_dir=/usr/share/sddm/themes/breeze
+    if [[ ! -f "$theme_dir/Main.qml" ]]; then
+        printf '%s\n' 'The Breeze SDDM theme supplied by Plasma Workspace is missing.' >&2
+        exit 1
+    fi
+    override="$theme_dir/theme.conf.user"
+    backup_file /etc/sddm.conf sddm.conf
+    backup_file "$override" sddm-breeze-theme.conf.user
+    kwriteconfig6 --file "$override" --group General --key type image
+    kwriteconfig6 --file "$override" --group General --key background "$wallpaper"
+    kwriteconfig6 --file /etc/sddm.conf --group Theme --key Current breeze
+fi
+
+printf 'Login appearance configured for %s. It will load at the next sign-in.\n' "$active"

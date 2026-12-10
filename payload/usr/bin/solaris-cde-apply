@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+    printf '%s\n' 'Usage: solaris-cde-apply [--desktop-only | --apps-only | --with-login]'
+}
+
+mode=${1:-}
+if [[ $# -gt 1 ]]; then usage >&2; exit 2; fi
+case "$mode" in
+    -h|--help) usage; exit 0 ;;
+    ''|--desktop-only|--apps-only|--with-login) ;;
+    *) usage >&2; exit 2 ;;
+esac
+if (( EUID == 0 )); then
+    printf '%s\n' 'Run solaris-cde-apply as your Plasma user.' >&2
+    exit 1
+fi
+
+share=/usr/share/solaris-cde
+wallpaper_url=file:///usr/share/wallpapers/SolarisCDE/contents/images/Patchouli.jpg
+config=${XDG_CONFIG_HOME:-"$HOME/.config"}
+state=${XDG_STATE_HOME:-"$HOME/.local/state"}/solaris-cde
+umask 077
+mkdir -p "$state" "$config"
+exec 9>"$state/apply.lock"
+flock -n 9 || { printf '%s\n' 'Solaris CDE setup is already running.' >&2; exit 1; }
+
+if [[ "$mode" != --apps-only ]]; then
+    if ! busctl --user status org.kde.plasmashell >/dev/null 2>&1 ||
+       ! busctl --user status org.kde.KWin >/dev/null 2>&1; then
+        printf '%s\n' 'Open a terminal inside the Plasma desktop to apply this setup.' >&2
+        exit 1
+    fi
+
+    backup="$state/original-desktop"
+    if [[ ! -d "$backup" ]]; then
+        snapshot=$(mktemp -d "$state/snapshot.XXXXXX")
+        for file in kdeglobals kwinrc plasmarc plasmashellrc plasma-org.kde.plasma.desktop-appletsrc kscreenlockerrc; do
+            if [[ -f "$config/$file" ]]; then
+                cp -L -- "$config/$file" "$snapshot/$file"
+            fi
+        done
+        mv -T -- "$snapshot" "$backup"
+    fi
+
+    panel_result=$(qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$(cat "$share/desktop.js")")
+    if [[ "$panel_result" != *'Solaris CDE Front Panel '* ]]; then
+        printf 'Plasma could not apply the panel layout. %s\n' "$panel_result" >&2
+        exit 1
+    fi
+    printf '%s\n' "$panel_result"
+
+    if [[ $(kreadconfig6 --file kdeglobals --group General --key ColorScheme) != SolarisCDEDefault ]]; then
+        plasma-apply-colorscheme SolarisCDEDefault
+    fi
+    if [[ $(kreadconfig6 --file plasmarc --group Theme --key name) != solaris-cde-default ]]; then
+        plasma-apply-desktoptheme solaris-cde-default
+    fi
+
+    font='B&H Lucida,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
+    for key in font menuFont toolBarFont; do
+        kwriteconfig6 --file kdeglobals --group General --key "$key" "$font"
+    done
+    kwriteconfig6 --file kdeglobals --group General --key fixed 'B&H LucidaTypewriter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
+    kwriteconfig6 --file kdeglobals --group General --key smallestReadableFont 'B&H Lucida,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
+    kwriteconfig6 --file kdeglobals --group WM --key activeFont 'B&H Lucida,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1'
+    kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage org.magpie.commsol.desktop
+    kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Windows
+    kwriteconfig6 --file kdeglobals --group Icons --key Theme commonality
+
+    decoration=org.kde.kdecoration2
+    kwriteconfig6 --file kwinrc --group "$decoration" --key library org.kde.kwin.aurorae.v2
+    kwriteconfig6 --file kwinrc --group "$decoration" --key theme __aurorae__svg__solaris-cde-default
+    kwriteconfig6 --file kwinrc --group "$decoration" --key ButtonsOnLeft M
+    kwriteconfig6 --file kwinrc --group "$decoration" --key ButtonsOnRight IA
+
+    kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
+    kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "$wallpaper_url"
+    kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key FillMode 2
+    qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure
+    python "$share/configure.py" workspace
+    printf 'Desktop and lock screen configured. Original settings saved in %s.\n' "$backup"
+fi
+
+if [[ "$mode" != --desktop-only ]]; then
+    if ! python "$share/configure.py" apps; then
+        printf '%s\n' 'Some app themes need attention. Rerun solaris-cde-apply --apps-only after resolving the messages above.' >&2
+        if [[ "$mode" != --with-login ]]; then exit 1; fi
+        app_status=1
+    fi
+fi
+
+if [[ "$mode" == --with-login ]]; then
+    sudo /usr/bin/solaris-cde-login
+fi
+exit "${app_status:-0}"

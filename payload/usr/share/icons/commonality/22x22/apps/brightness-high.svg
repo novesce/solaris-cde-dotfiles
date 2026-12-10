@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="22"
+   height="22"
+   viewBox="0 0 22 22"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="brightness-high.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="false"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="true"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     inkscape:zoom="34.949943"
+     inkscape:cx="10.886999"
+     inkscape:cy="11.015755"
+     inkscape:current-layer="layer1"
+     showgrid="true">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="1"
+       spacingy="1"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient1"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#ffffff;stop-opacity:1;"
+         offset="0"
+         id="stop1" />
+      <stop
+         style="stop-color:#3b3b3b;stop-opacity:1;"
+         offset="1"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1"
+       id="linearGradient2"
+       x1="4"
+       y1="4"
+       x2="18"
+       y2="18"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.88888889,0,0,0.88888889,1.2222222,1.2222222)" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <circle
+       style="fill:url(#linearGradient2);stroke-width:1"
+       id="circle1"
+       cx="11"
+       cy="11"
+       r="8" />
+    <circle
+       style="fill:#e1e1e1;stroke-width:0.875;fill-opacity:1"
+       id="path1"
+       cx="11"
+       cy="11"
+       r="7" />
+    <path
+       style="fill:#666666;stroke-width:0.75;fill-opacity:1"
+       id="circle2"
+       sodipodi:type="arc"
+       sodipodi:cx="11"
+       sodipodi:cy="11"
+       sodipodi:rx="6"
+       sodipodi:ry="6"
+       sodipodi:start="1.5707963"
+       sodipodi:end="4.712389"
+       sodipodi:arc-type="slice"
+       d="m 11,17 a 6,6 0 0 1 -5.1961524,-3 6,6 0 0 1 0,-6 A 6,6 0 0 1 11,5 v 6 z" />
+    <path
+       style="fill:#aeaeae;fill-opacity:1;stroke-width:0.655505"
+       id="path2"
+       sodipodi:type="arc"
+       sodipodi:cx="11"
+       sodipodi:cy="11.5"
+       sodipodi:rx="5"
+       sodipodi:ry="5.5"
+       sodipodi:start="1.5707963"
+       sodipodi:end="4.712389"
+       sodipodi:arc-type="slice"
+       d="m 11,17 a 5,5.5 0 0 1 -4.330127,-2.75 5,5.5 0 0 1 0,-5.5 A 5,5.5 0 0 1 11,6 v 5.5 z" />
+  </g>
+</svg>

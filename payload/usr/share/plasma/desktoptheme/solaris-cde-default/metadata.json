@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "phobian@tutanota.com",
+                "Name": "Mark Whittaker"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "ServiceTypes": [
+            "Plasma/Theme"
+        ],
+        "EnabledByDefault": true,
+        "Name": "Solaris CDE Default",
+        "Description": "Commonality Sol adapted to the Solaris CDE Default palette",
+        "Id": "solaris-cde-default",
+        "Version": "4.5",
+        "License": "GPL-2.0+",
+        "X-KPackage-Dependencies": []
+    }
+}

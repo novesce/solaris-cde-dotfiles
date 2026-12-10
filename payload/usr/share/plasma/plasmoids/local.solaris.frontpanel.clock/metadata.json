@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "local.solaris.frontpanel.clock",
+        "Name": "Solaris CDE Front Panel",
+        "Description": "A beveled launcher and workspace switch based on the CDE Front Panel",
+        "Icon": "preferences-desktop-virtual",
+        "License": "LGPL-2.1-or-later",
+        "Version": "1.7"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

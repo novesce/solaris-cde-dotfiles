@@ -1,0 +1,157 @@
+"""Apply the desktop presets and the app themes using their native config formats."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import stat
+import subprocess
+from tempfile import NamedTemporaryFile
+
+ASSETS = Path(__file__).resolve().parent
+HOME = Path.home()
+CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", HOME / ".config"))
+STATE = Path(os.environ.get("XDG_STATE_HOME", HOME / ".local/state")) / "solaris-cde"
+KWIN = ("org.kde.KWin", "/VirtualDesktopManager", "org.kde.KWin.VirtualDesktopManager")
+
+
+def command(*args):
+    return subprocess.run(args, check=True, text=True, capture_output=True).stdout
+
+
+def workspaces():
+    data = json.loads(command("busctl", "--user", "--json=short", "get-property", *KWIN, "desktops"))
+    desktops = sorted(data["data"])
+    names = ("One", "Two", "Three", "Four")
+    for position, name in enumerate(names):
+        if position >= len(desktops):
+            command("busctl", "--user", "call", *KWIN, "createDesktop", "us", str(position), name)
+            continue
+        _, desktop_id, current_name = desktops[position]
+        if current_name in (f"Desktop {position + 1}", f"Workspace {position + 1}", ""):
+            command("busctl", "--user", "call", *KWIN, "setDesktopName", "ss", desktop_id, name)
+    if len(desktops) <= len(names):
+        command("busctl", "--user", "set-property", *KWIN, "rows", "u", "2")
+
+
+def backup_file(path, backup):
+    if path.is_file() and not backup.exists():
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, backup)
+
+
+def read_json(path):
+    return json.loads(path.read_text()) if path.is_file() else {}
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o600
+    with NamedTemporaryFile("w", dir=path.parent, prefix=".solaris-cde-", delete=False) as tmp:
+        temp = Path(tmp.name)
+        try:
+            json.dump(data, tmp, ensure_ascii=False, separators=(",", ":"))
+            tmp.flush()
+            os.fchmod(tmp.fileno(), mode)
+            os.replace(temp, path)
+        finally:
+            temp.unlink(missing_ok=True)
+
+
+def running(process_name):
+    return subprocess.run(
+        ["pgrep", "-u", str(os.getuid()), "-x", process_name],
+        stdout=subprocess.DEVNULL,
+        check=False,
+    ).returncode == 0
+
+
+def vivaldi():
+    if not any(shutil.which(name) for name in ("vivaldi", "vivaldi-stable")):
+        print("Vivaldi theme installed. Vivaldi is optional.")
+        return
+    if running("vivaldi-bin") or running("vivaldi"):
+        raise RuntimeError("Quit Vivaldi before applying its theme.")
+    root = CONFIG / "vivaldi"
+    local_state_path = root / "Local State"
+    local_state = read_json(local_state_path)
+    name = local_state.get("profile", {}).get("last_used") or "Default"
+    if Path(name).name != name or name in (".", ".."):
+        raise RuntimeError(f"Vivaldi reported an invalid profile name: {name!r}")
+    profile_path = root / name / "Preferences"
+    preferences = read_json(profile_path)
+    vivaldi_assets = ASSETS / "vivaldi"
+    theme = read_json(vivaldi_assets / "theme.json")
+
+    settings = preferences.setdefault("vivaldi", {})
+    themes = settings.setdefault("themes", {})
+    themes["user"] = [entry for entry in themes.get("user", []) if entry.get("id") != theme["id"]]
+    themes["user"].append(theme)
+    themes["current"] = theme["id"]
+    settings.setdefault("theme", {}).setdefault("schedule", {})["enabled"] = 0
+    settings.setdefault("appearance", {})["css_ui_mods_directory"] = str(vivaldi_assets / "css")
+    settings.setdefault("windows", {})["use_native_decoration"] = True
+
+    browser = local_state.setdefault("browser", {})
+    flags = browser.setdefault("enabled_labs_experiments", [])
+    flags[:] = [flag for flag in flags if flag.split("@", 1)[0] != "vivaldi-css-mods"]
+    flags.append("vivaldi-css-mods@1")
+
+    backups = STATE / "original-vivaldi"
+    backup_file(local_state_path, backups / "Local State")
+    backup_file(profile_path, backups / name / "Preferences")
+    write_json(local_state_path, local_state)
+    write_json(profile_path, preferences)
+    print("Vivaldi theme applied.")
+
+
+def spicetify():
+    cli = shutil.which("spicetify")
+    if cli is None:
+        print("Spotify theme installed. Spotify and Spicetify are optional.")
+        return
+
+    config = Path(command(cli, "-c").strip())
+    if not config.is_absolute():
+        raise RuntimeError("Spicetify did not return an absolute config path.")
+    if not config.is_file():
+        raise RuntimeError("Initialize Spicetify for your Spotify installation first.")
+    if running("spotify"):
+        raise RuntimeError("Quit Spotify before applying its theme.")
+
+    theme_name = "CommonalityDeckSolaris"
+    backup_file(config, STATE / "original-spicetify" / config.name)
+    shutil.copytree(ASSETS / "spicetify" / theme_name, config.parent / "Themes" / theme_name, dirs_exist_ok=True)
+    subprocess.run(
+        [cli, "config", "current_theme", theme_name, "color_scheme", "SolarisDefault",
+         "inject_css", "1", "replace_colors", "1"],
+        check=True,
+    )
+    subprocess.run([cli, "backup", "apply"], check=True)
+    print("Spicetify theme applied.")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("component", choices=("workspace", "apps"))
+    args = parser.parse_args()
+    if args.component == "workspace":
+        try:
+            workspaces()
+        except subprocess.CalledProcessError as exc:
+            raise SystemExit(exc.stderr.strip() or str(exc)) from exc
+        return 0
+
+    failures = 0
+    for apply in (vivaldi, spicetify):
+        try:
+            apply()
+        except (RuntimeError, OSError, ValueError, subprocess.CalledProcessError) as exc:
+            print(f"{apply.__name__}: {getattr(exc, 'stderr', None) or exc}", file=os.sys.stderr)
+            failures += 1
+    return int(failures > 0)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

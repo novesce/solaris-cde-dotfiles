@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="22"
+   height="22"
+   viewBox="0 0 22 22"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="compass.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="false"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="true"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     inkscape:zoom="24.713342"
+     inkscape:cx="16.853245"
+     inkscape:cy="8.5783622"
+     inkscape:current-layer="layer1"
+     showgrid="true"
+     showguides="true">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="1"
+       spacingy="1"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+    <sodipodi:guide
+       position="12,11"
+       orientation="0,-1"
+       id="guide4"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="11,8"
+       orientation="1,0"
+       id="guide5"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient1"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#ffffff;stop-opacity:1;"
+         offset="0"
+         id="stop1" />
+      <stop
+         style="stop-color:#212121;stop-opacity:1;"
+         offset="1"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1"
+       id="linearGradient2"
+       x1="8.3000002"
+       y1="8.3000002"
+       x2="13.7"
+       y2="13.7"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1.1111111,0,0,1.1111111,-1.2222222,-1.2222222)" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <circle
+       style="fill:url(#linearGradient2);stroke-width:1.25"
+       id="circle1"
+       cx="11"
+       cy="11"
+       r="9.5" />
+    <circle
+       style="fill:#b2b2b2;stroke-width:1;fill-opacity:1"
+       id="path1"
+       cx="11"
+       cy="11"
+       r="8.5" />
+    <path
+       sodipodi:type="star"
+       style="fill:#4d4d4d;fill-opacity:1;stroke:none"
+       id="path2"
+       inkscape:flatsided="true"
+       sodipodi:sides="3"
+       sodipodi:cx="-7"
+       sodipodi:cy="3.3762572"
+       sodipodi:r1="3.9187486"
+       sodipodi:r2="1.9593743"
+       sodipodi:arg1="0.52359878"
+       sodipodi:arg2="1.5707963"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="m -3.6062642,5.3356315 -6.7874718,0 L -7,-0.54249144 Z"
+       inkscape:transform-center-y="-0.11486194"
+       transform="matrix(0.52113965,0.42271995,-0.71985391,0.84941589,37.720242,9.9922696)"
+       inkscape:transform-center-x="0.17907345" />
+    <path
+       style="fill:#b2b2b2;fill-opacity:1;stroke:none"
+       d="M 23.68899,15.409333 27.93463,14.691306 28,19 Z"
+       id="path3"
+       sodipodi:nodetypes="cccc" />
+    <g
+       id="g6"
+       transform="rotate(44.415309,11,11)">
+      <path
+         sodipodi:type="star"
+         style="fill:#232323;fill-opacity:1;stroke:none"
+         id="path4"
+         inkscape:flatsided="true"
+         sodipodi:sides="3"
+         sodipodi:cx="2"
+         sodipodi:cy="-1"
+         sodipodi:r1="3.6055512"
+         sodipodi:r2="1.8027756"
+         sodipodi:arg1="0.52359878"
+         sodipodi:arg2="1.5707963"
+         inkscape:rounded="0"
+         inkscape:randomized="0"
+         d="m 5.122499,0.80277564 -6.244998,-3e-8 L 2,-4.6055512 Z"
+         inkscape:transform-center-y="-1.1666666"
+         transform="matrix(0.96076893,0,0,1.2943004,9.0784621,9.9609668)" />
+      <path
+         id="path5"
+         style="fill:#232323;fill-opacity:1;stroke:none"
+         inkscape:transform-center-y="1.1666666"
+         d="M -1.122499,0.80277577 1.9999999,-4.6055514 5.1224989,0.80277577 Z M -0.08166605,0.2731098 H 4.0816659 l -2.081666,-3.8193292 z"
+         transform="matrix(0.96076893,0,0,-1.2943004,9.0784622,12.039033)" />
+    </g>
+  </g>
+</svg>

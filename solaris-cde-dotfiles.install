@@ -1,0 +1,7 @@
+post_install() {
+    printf '%s\n' 'Run solaris-cde-apply --with-login as your user from a Plasma terminal.'
+}
+
+post_upgrade() {
+    printf '%s\n' 'Log out and back in to load the updated Solaris CDE assets.'
+}

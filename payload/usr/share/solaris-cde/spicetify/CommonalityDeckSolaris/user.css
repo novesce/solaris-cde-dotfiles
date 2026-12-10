@@ -1,0 +1,576 @@
+/* Commonality Deck / Solaris Default. Palette adapted from Solaris CDE Default.dp. */
+
+:root {
+    --sol-ink: var(--spice-text, #191823);
+    --sol-muted: var(--spice-subtext, #343447);
+    --sol-face: var(--spice-sidebar, #adb5c6);
+    --sol-workspace: var(--spice-main, #adb5c6);
+    --sol-card: var(--spice-card, #adb5c6);
+    --sol-paper: var(--spice-main-elevated, #ffffff);
+    --sol-hover: var(--spice-highlight, #c5cbda);
+    --sol-rose: var(--spice-button, #b54a7b);
+    --sol-rose-dark: var(--spice-button-active, #71264c);
+    --sol-panel: var(--spice-player, #adb5c6);
+    --sol-purple: var(--spice-tab-active, #63639c);
+    --sol-salmon: #d39798;
+    --sol-title: #ffffff;
+    --sol-light: #dedee7;
+    --sol-shade: #5a636b;
+    --sol-outline: #29294a;
+    --sol-trough: #29294a;
+    --sol-focus: #342661;
+    --sol-ui: "B&H Lucida", "Lucida Sans", "DejaVu Sans", sans-serif;
+    --sol-mono: "B&H LucidaTypewriter", "Lucida Console", "DejaVu Sans Mono", monospace;
+    --sol-raised: inset 1px 1px var(--sol-light), inset -1px -1px var(--sol-shade);
+    --sol-sunken: inset 1px 1px var(--sol-shade), inset -1px -1px var(--sol-light);
+    --sol-framed: inset 0 0 0 1px var(--sol-outline),
+                  inset 2px 2px var(--sol-light), inset -2px -2px var(--sol-shade);
+    --sol-selected: #b54a7b;
+    --sol-title-frame: inset 1px 1px #deadc6, inset -1px -1px #522139;
+    --sol-grain: repeating-conic-gradient(#fff1 0% 25%, transparent 0% 50%) 0 0 / 4px 4px;
+}
+
+/* Spotify's component tokens are redeclared by its internal color sets. */
+body,
+.encore-dark-theme,
+html :is(.encore-base-set, .encore-app-frame-set, .encore-bright-accent-set,
+         .encore-muted-accent-set, .encore-inverted-set, .encore-inverted-light-set,
+         .encore-inverted-dark-set) {
+    --background-base: var(--sol-face);
+    --background-highlight: var(--sol-hover);
+    --background-press: var(--sol-panel);
+    --background-elevated-base: var(--sol-paper);
+    --background-elevated-highlight: var(--spice-highlight-elevated, #eeeef3);
+    --background-elevated-press: var(--sol-hover);
+    --background-tinted-base: #25274118;
+    --background-tinted-highlight: #25274129;
+    --background-tinted-press: #25274135;
+    --text-base: var(--sol-ink);
+    --text-subdued: var(--sol-muted);
+    --text-bright-accent: var(--sol-rose-dark);
+    --text-positive: #234d37;
+    --text-negative: #75263b;
+    --text-link-standalone-display: var(--sol-focus);
+    --essential-base: var(--sol-ink);
+    --essential-subdued: var(--sol-shade);
+    --essential-bright-accent: var(--sol-rose-dark);
+    --essential-positive: #234d37;
+    --decorative-base: var(--sol-ink);
+    --decorative-subdued: var(--sol-shade);
+    --encore-corner-radius-smaller-2: 0px;
+    --encore-corner-radius-smaller: 0px;
+    --encore-corner-radius-base: 0px;
+    --encore-corner-radius-larger: 0px;
+    --encore-corner-radius-larger-2: 0px;
+    --encore-corner-radius-larger-3: 0px;
+}
+
+body,
+#main :is([class*="encore-text-"], button, input, textarea, select),
+:where([role="menu"], [role="dialog"]) :is(button, input, [class*="encore-text-"]) {
+    font-family: var(--sol-ui) !important;
+}
+
+#main :focus-visible:not([tabindex="-1"]),
+:where([role="menu"], [role="dialog"]) :focus-visible {
+    outline: 2px solid var(--sol-focus) !important;
+    outline-offset: 1px;
+}
+
+::selection {
+    color: var(--sol-title);
+    background: var(--sol-rose-dark);
+}
+
+/* Desktop panels */
+.Root > :first-child {
+    background: var(--sol-grain), var(--sol-purple) !important;
+}
+
+#global-nav-bar {
+    background: var(--sol-panel) !important;
+    box-shadow: inset 0 1px var(--sol-light), inset 0 -2px var(--sol-outline);
+    border-bottom: 3px solid var(--sol-rose);
+}
+
+#global-nav-bar :is(button, [data-testid="user-widget-link"]) {
+    border-radius: 0 !important;
+}
+
+#global-nav-bar :is(button, [data-testid="user-widget-link"]):not(:disabled) {
+    color: var(--sol-ink);
+}
+
+#global-nav-bar :is([data-testid="user-widget-link"], .main-globalNav-navLink) {
+    background: var(--sol-card);
+    box-shadow: var(--sol-framed);
+}
+
+#global-nav-bar :is([data-testid="user-widget-link"] img, .main-userWidget-avatar) {
+    border-radius: 0 !important;
+}
+
+#global-nav-bar :is(button, [data-testid="user-widget-link"]):not(:disabled):hover {
+    background: var(--sol-hover);
+    box-shadow: var(--sol-raised);
+    transform: none;
+}
+
+#global-nav-bar button:active {
+    box-shadow: var(--sol-sunken);
+    transform: none;
+}
+
+/* The search box stays recessed while its embedded action buttons stay usable. */
+#global-nav-bar input,
+#main input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+#main textarea {
+    background: var(--sol-paper) !important;
+    color: var(--sol-ink) !important;
+    border-radius: 0;
+    box-shadow: var(--sol-sunken);
+}
+
+#global-nav-bar input::placeholder,
+#main input::placeholder {
+    color: var(--sol-muted);
+    opacity: 1;
+}
+
+#Desktop_LeftSidebar_Id,
+.Root__nav-bar {
+    background: var(--sol-face) !important;
+}
+
+#Desktop_LeftSidebar_Id nav > div,
+.YourLibraryX,
+.Root__right-sidebar-expanded,
+.Root__right-sidebar-peek {
+    background: var(--sol-face) !important;
+    border-radius: 0 !important;
+    box-shadow: var(--sol-framed);
+}
+
+.YourLibraryX :is(header, [role="row"]),
+.Root__right-sidebar-expanded header {
+    border-radius: 0 !important;
+}
+
+.YourLibraryX header,
+.Root__right-sidebar-expanded header {
+    background: var(--sol-card);
+    box-shadow: inset 0 -1px var(--sol-shade);
+}
+
+.YourLibraryX header button:has(svg) {
+    border-radius: 0 !important;
+}
+
+#main-view,
+[data-testid="main-view"],
+.Root__main-view {
+    background: var(--sol-workspace) !important;
+    border-radius: 0 !important;
+    box-shadow: var(--sol-framed);
+}
+
+.main-view-container,
+[data-testid="main-view-container"],
+.Root__right-sidebar-overlayWrapper {
+    border-radius: 0 !important;
+}
+
+.main-view-container__scroll-node:focus-visible {
+    border-radius: 0;
+    outline-offset: -2px;
+}
+
+.main-topBar-topbarContentContainer,
+.main-trackList-trackListHeaderStuck {
+    background-color: var(--sol-face) !important;
+    border-radius: 0 !important;
+}
+
+.LayoutResizer__resize-bar:hover,
+.LayoutResizer__resize-bar--resizing {
+    background-color: var(--sol-rose-dark);
+}
+
+.os-scrollbar-handle {
+    border-radius: 0 !important;
+    background: var(--sol-face) !important;
+    box-shadow: var(--sol-framed);
+}
+
+/* Home, artwork, and playlist tables */
+.view-homeShortcutsGrid-draggable {
+    background: var(--sol-face) !important;
+    border-radius: 0 !important;
+    box-shadow: var(--sol-framed);
+}
+
+.view-homeShortcutsGrid-draggable:hover,
+.view-homeShortcutsGrid-draggable:focus-within {
+    background: var(--sol-hover) !important;
+}
+
+[data-testid="shortcut-background"] {
+    background: transparent !important;
+    border-radius: 0 !important;
+}
+
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-main .view-homeShortcutsGrid-name {
+    display: block;
+    white-space: nowrap;
+}
+
+.main-card-cardContainer,
+.main-card-card {
+    background: var(--sol-card) padding-box !important;
+    border-radius: 0 !important;
+    box-shadow: var(--sol-raised);
+}
+
+.main-card-cardContainer {
+    border-inline: 3px solid transparent;
+}
+
+.main-card-cardContainer:hover,
+.main-card-cardContainer:focus-within,
+.main-card-card:hover {
+    background: var(--sol-hover) padding-box !important;
+    box-shadow: var(--sol-framed);
+}
+
+.main-card-imageContainer,
+.main-card-imageContainerOld,
+.main-cardImage-image,
+.view-homeShortcutsGrid-imageHolder,
+.view-homeShortcutsGrid-imageHolder img,
+.YourLibraryX [role="row"] img,
+.main-entityHeader-image,
+.main-trackList-rowImage {
+    border-radius: 0 !important;
+}
+
+.main-cardImage-image,
+.main-entityHeader-image {
+    outline: 1px solid #30344280;
+    outline-offset: -1px;
+}
+
+/* This build hashes the default Home tint and the sticky filter backdrop. */
+#main-view .h1AjDPMDbQn9UTUl6owY {
+    background: var(--sol-workspace) !important;
+}
+
+#main-view .DaFzhRDyNp9dr4DBTM9 {
+    background-color: var(--sol-card) !important;
+}
+
+#main-view .DaFzhRDyNp9dr4DBTM9::after {
+    background-color: transparent;
+}
+
+/* Albums and playlists set their artwork tint inline. Keep their cover art framed. */
+.main-entityHeader-container [style*="--background-base-min-contrast"],
+.playlist-playlist-mixingBackground {
+    background: var(--sol-workspace) !important;
+    box-shadow: inset 0 2px var(--sol-light), inset 0 -3px var(--sol-rose);
+}
+
+#main-view [style*="--background-base-70"] {
+    --background-base-70: var(--sol-face) !important;
+    --text-base: var(--sol-ink) !important;
+    --text-subdued: var(--sol-muted) !important;
+}
+
+.main-entityHeader-metaDataText,
+.main-entityHeader-container:has([style*="--background-base-min-contrast"])
+    .main-entityHeader-headerText .encore-internal-color-text-subdued {
+    color: var(--sol-muted) !important;
+}
+
+.main-topBar-background,
+.main-entityHeader-backgroundColor,
+.main-entityHeader-overlay,
+.main-actionBarBackground-background,
+.main-home-homeHeader,
+.under-main-view :is(.main-home-filterChipsSection, .main-home-filterChipsSectionContainer) {
+    background: var(--sol-workspace) !important;
+}
+
+/* Spotify Browse tiles use inline category colors and angled cover art. */
+#main-view .MgGTxez6PaaFqSRst5Et {
+    background: var(--sol-paper) !important;
+    border-radius: 0;
+    box-shadow: var(--sol-framed);
+}
+
+#main-view a:is(:hover, :focus-visible) .MgGTxez6PaaFqSRst5Et {
+    background: var(--spice-highlight-elevated, #eeeef3) !important;
+}
+
+#main-view .MgGTxez6PaaFqSRst5Et img {
+    transform: rotate(12deg) translate(9%, 4%);
+    border-radius: 0;
+}
+
+#main-view .MgGTxez6PaaFqSRst5Et [class*="encore-text-"] {
+    color: var(--sol-ink);
+    font-size: clamp(16px, 2.1cqi, 22px);
+    padding-inline-end: 36%;
+}
+
+.main-trackList-trackListHeader {
+    border: 0;
+    box-shadow: var(--sol-raised);
+    background: var(--sol-card);
+}
+
+#main-view [data-testid="track-list"],
+#main-view .main-trackList-trackList {
+    background: var(--sol-paper);
+    color: var(--sol-ink);
+    box-shadow: var(--sol-sunken);
+}
+
+.main-trackList-trackListHeader :is([role="columnheader"], button) {
+    border-radius: 0;
+}
+
+.main-trackList-trackListRow {
+    border-radius: 0;
+}
+
+.main-trackList-trackListRow:hover,
+.main-trackList-trackListRow:focus-within {
+    background: var(--sol-hover);
+}
+
+.main-trackList-trackListRow[aria-selected="true"],
+.main-trackList-trackListRow.main-trackList-selected {
+    --text-base: var(--sol-title);
+    --text-subdued: var(--sol-title);
+    --text-bright-accent: var(--sol-title);
+    --essential-base: var(--sol-title);
+    background: var(--sol-selected) !important;
+    box-shadow: var(--sol-sunken);
+}
+
+/* Buttons, filter tabs, menus */
+[class*="legacy-chip__inner"],
+[class*="button-primary__inner"],
+[class*="legacy-button-secondary"] {
+    border-radius: 0 !important;
+    box-shadow: var(--sol-raised);
+}
+
+[class*="legacy-chip__inner"],
+[class*="legacy-button-secondary"] {
+    background: var(--sol-card) !important;
+    color: var(--sol-ink) !important;
+}
+
+[class*="legacy-chip__inner--selected"],
+[class*="button-primary__inner"] {
+    --text-base: var(--sol-title);
+    --essential-base: var(--sol-title);
+    color: var(--sol-title) !important;
+    background: var(--sol-selected) !important;
+    box-shadow: var(--sol-title-frame);
+}
+
+button:active :is([class*="legacy-chip__inner"], [class*="button-primary__inner"]),
+[class*="legacy-chip__inner--selected"] {
+    box-shadow: inset 1px 1px #522139, inset -1px -1px #deadc6;
+}
+
+button:disabled [class*="button-primary__inner"] {
+    background: var(--sol-face) !important;
+    color: var(--sol-shade) !important;
+    box-shadow: var(--sol-raised);
+}
+
+.main-contextMenu-menu,
+[role="dialog"] {
+    background-color: var(--sol-paper);
+    border-radius: 0 !important;
+    box-shadow: var(--sol-framed), 3px 4px #36384855;
+    color: var(--sol-ink);
+}
+
+.main-contextMenu-menuItemButton {
+    border-radius: 0;
+}
+
+/* The playback bar doubles as the CDE front panel. */
+.Root :is(div, footer):has(> [data-testid="now-playing-bar"]),
+[data-testid="now-playing-bar"] {
+    background: var(--sol-panel) !important;
+    border-radius: 0;
+}
+
+[data-testid="now-playing-bar"] {
+    box-shadow: inset 0 1px var(--sol-light), inset 0 4px var(--sol-shade),
+                inset 0 5px var(--sol-light), inset 0 -1px var(--sol-outline);
+}
+
+[data-testid="now-playing-bar"] :is(button, [class*="button-primary__inner"]) {
+    border-radius: 0 !important;
+}
+
+[data-testid="now-playing-bar"] [data-testid="general-controls"] {
+    gap: 7px;
+}
+
+[data-testid="now-playing-bar"] [data-testid="general-controls"] button:not([data-testid="control-button-playpause"]) {
+    background: var(--sol-face);
+    box-shadow: var(--sol-framed);
+}
+
+[data-testid="now-playing-bar"] [data-testid="general-controls"] button:disabled {
+    color: var(--sol-shade);
+}
+
+[data-testid="now-playing-bar"] button:not(:disabled):hover,
+[data-testid="now-playing-bar"] button:not(:disabled):hover [class*="button-primary__inner"] {
+    transform: none;
+}
+
+[data-testid="now-playing-bar"] button[aria-checked="true"],
+[data-testid="now-playing-bar"] button[aria-pressed="true"] {
+    color: var(--sol-rose-dark);
+    box-shadow: var(--sol-sunken);
+}
+
+[data-testid="now-playing-bar"] [data-testid="general-controls"] button:not(:disabled):active {
+    box-shadow: var(--sol-sunken);
+}
+
+[data-testid="playback-position"],
+[data-testid="playback-duration"] {
+    font-family: var(--sol-mono) !important;
+    font-variant-numeric: tabular-nums;
+    color: #e8e6fc;
+    background: var(--sol-trough);
+    box-shadow: var(--sol-sunken);
+    min-width: 42px;
+    text-align: center;
+    padding: 1px 4px;
+}
+
+[data-testid="now-playing-bar"] [data-testid="progress-bar-background"] {
+    --fg-color: #b54a7b;
+    --bg-color: var(--sol-trough);
+    --is-active-fg-color: #deadc6;
+    border-radius: 0;
+}
+
+[data-testid="now-playing-bar"] [data-testid="progress-bar-background"] > :first-child {
+    background: var(--sol-trough);
+    border-radius: 0;
+}
+
+[data-testid="now-playing-bar"] [data-testid="progress-bar-background"] > :nth-child(2) {
+    border-radius: 0;
+}
+
+[data-testid="now-playing-bar"] [data-testid="progress-bar-handle"] {
+    border-radius: 0;
+    background: var(--sol-face);
+    box-shadow: var(--sol-framed);
+}
+
+/* Motif treatment for the transport. The existing Spotify buttons and states
+   still supply icons, status indicators, and keyboard interaction. */
+[data-testid="now-playing-bar"] [data-testid="general-controls"] button:is(
+    [data-testid="control-button-shuffle"], [data-testid="control-button-skip-back"]):not(:disabled) {
+    background: var(--sol-card);
+}
+
+[data-testid="now-playing-bar"] [data-testid="general-controls"]
+    button[data-testid="control-button-skip-forward"]:not(:disabled) {
+    background: var(--sol-workspace);
+}
+
+[data-testid="now-playing-bar"] [data-testid="general-controls"]
+    button[data-testid="control-button-repeat"]:not(:disabled) {
+    background: var(--sol-salmon);
+}
+
+[data-testid="now-playing-bar"] [data-testid="control-button-playpause"]:not(:disabled) {
+    background: var(--sol-selected) !important;
+    color: var(--sol-title) !important;
+    box-shadow: var(--sol-title-frame);
+}
+
+[data-testid="now-playing-bar"] [data-testid="control-button-playpause"]:not(:disabled):active {
+    box-shadow: inset 1px 1px #522139, inset -1px -1px #deadc6;
+}
+
+[data-testid="now-playing-bar"] [data-testid="general-controls"] button[aria-checked="true"]:not(:disabled) {
+    box-shadow: var(--sol-sunken);
+    color: var(--sol-focus);
+}
+
+[data-testid="now-playing-bar"] :is([data-testid="now-playing-widget"], [data-testid="now-playing-widget-v2"]) img {
+    border-radius: 0 !important;
+    outline: 1px solid var(--sol-outline);
+    outline-offset: -1px;
+}
+
+/* Now Playing and Spicy Lyrics. Keep the cover artwork and synced lyrics,
+   with the background and frame supplied by the Solaris palette. */
+#Desktop_LeftSidebar_Id,
+#Desktop_PanelContainer_Id,
+#Desktop_PanelContainer_Id [data-testid="cover-art-slot"],
+#Desktop_PanelContainer_Id [data-testid="cover-art-slot"] img {
+    border-radius: 0 !important;
+}
+
+#Desktop_PanelContainer_Id {
+    background: var(--sol-card) !important;
+    box-shadow: var(--sol-framed);
+}
+
+#Desktop_PanelContainer_Id.spicy-dynamic-bg-in-this > canvas.spicy-dynamic-bg {
+    opacity: 0 !important;
+}
+
+#Desktop_PanelContainer_Id.spicy-dynamic-bg-in-this::before {
+    background: var(--sol-card) !important;
+    border-radius: 0 !important;
+}
+
+#Desktop_PanelContainer_Id [data-testid="cover-art-slot"] {
+    outline: 1px solid var(--sol-outline);
+    outline-offset: -1px;
+}
+
+#Desktop_PanelContainer_Id #SpicyLyricsNPVCard {
+    background: var(--sol-purple) !important;
+    color: var(--sol-title);
+    border-radius: 0 !important;
+    box-shadow: var(--sol-framed);
+}
+
+#SpicyLyricsNPVCard :is(.CardHeader, #SpicyLyricsPage) {
+    font-family: var(--sol-ui) !important;
+}
+
+#SpicyLyricsNPVCard button {
+    border-radius: 0 !important;
+}
+
+#SpicyLyricsNPVCard :focus-visible {
+    outline-color: var(--sol-title) !important;
+}
+
+#Desktop_PanelContainer_Id a[href^="/artist/"]:not(#SpicyLyricsNPVCard *) {
+    color: var(--sol-muted) !important;
+}
+
+#Desktop_PanelContainer_Id a[href^="/artist/"]:not(#SpicyLyricsNPVCard *):hover {
+    color: var(--sol-focus) !important;
+}

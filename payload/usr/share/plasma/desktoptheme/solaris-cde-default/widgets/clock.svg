@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="213"
+   height="110"
+   viewBox="0 0 213 110"
+   version="1.1"
+   id="svg8"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="clock.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#d1d1d1"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="4.4388505"
+     inkscape:cx="103.51779"
+     inkscape:cy="75.244706"
+     inkscape:document-units="px"
+     inkscape:current-layer="g4510"
+     showgrid="true"
+     fit-margin-top="40"
+     fit-margin-left="40"
+     fit-margin-right="40"
+     fit-margin-bottom="40"
+     units="px"
+     inkscape:pagecheckerboard="true"
+     inkscape:showpageshadow="false"
+     inkscape:window-width="717"
+     inkscape:window-height="494"
+     inkscape:window-x="603"
+     inkscape:window-y="95"
+     inkscape:window-maximized="0"
+     inkscape:snap-global="true"
+     showguides="true"
+     inkscape:guide-bbox="true"
+     inkscape:measure-start="0,0"
+     inkscape:measure-end="0,0"
+     inkscape:snap-bbox="true"
+     inkscape:bbox-paths="true"
+     inkscape:bbox-nodes="true"
+     inkscape:object-paths="true"
+     inkscape:snap-intersection-paths="false"
+     inkscape:deskcolor="#d1d1d1">
+    <inkscape:grid
+       type="xygrid"
+       id="grid13610"
+       originx="1.0000018"
+       originy="-8.2504272e-08"
+       spacingy="0.99999999"
+       spacingx="0.99999999"
+       units="px"
+       visible="true" />
+    <sodipodi:guide
+       position="81.000002,566.82824"
+       orientation="0,-1"
+       id="guide5"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs2">
+    <style
+       id="current-color-scheme"
+       type="text/css">
+          .ColorScheme-Text {
+          }
+          .ColorScheme-Background{
+          }
+          .ColorScheme-Highlight{
+          }
+          .ColorScheme-ViewText {
+          }
+          .ColorScheme-ViewBackground{
+          }
+          .ColorScheme-ViewHover {
+          }
+          .ColorScheme-ViewFocus{
+          }
+          .ColorScheme-ButtonText {
+          }
+          .ColorScheme-ButtonBackground{
+          }
+          .ColorScheme-ButtonHover {
+          }
+          .ColorScheme-ButtonFocus{
+          }
+      </style>
+    <linearGradient
+       id="backplate"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#14181c;stop-opacity:1;"
+         offset="0"
+         id="stop1697" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient958"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#445971;stop-opacity:1;"
+         offset="0"
+         id="stop956" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient952"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop950" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient946"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop944" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient940"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop938" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient934"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop932" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient928"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop926" />
+    </linearGradient>
+    <linearGradient
+       id="bright"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#f2f2f2;stop-opacity:1;"
+         offset="0"
+         id="stop920" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient5339"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#eeeeee;stop-opacity:1;"
+         offset="0"
+         id="stop5337" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient5295"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#eeeeee;stop-opacity:1;"
+         offset="0"
+         id="stop5293" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient5267"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#eeeeee;stop-opacity:1;"
+         offset="0"
+         id="stop5265" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient5261"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#b5b9b5;stop-opacity:1;"
+         offset="0"
+         id="stop5259" />
+    </linearGradient>
+    <linearGradient
+       id="hour-7"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#b4b4b4;stop-opacity:1;"
+         offset="0"
+         id="stop5247" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient5057"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#f8f8f8;stop-opacity:1;"
+         offset="0"
+         id="stop5055" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient5051"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#f8f8f8;stop-opacity:1;"
+         offset="0"
+         id="stop5049" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient5045"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#f8f8f8;stop-opacity:1;"
+         offset="0"
+         id="stop5043" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient5039"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:currentColor;stop-opacity:1;"
+         offset="0"
+         id="stop5037" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient5033"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#ff2e13;stop-opacity:1;"
+         offset="0"
+         id="stop5031" />
+    </linearGradient>
+  </defs>
+  <metadata
+     id="metadata5">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="g4510"
+     transform="translate(230.46573,-160.46015)">
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot1011"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:26.6667px;line-height:25px;font-family:ChunkFive;-inkscape-font-specification:ChunkFive;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"><flowRegion
+         id="flowRegion1013"><rect
+           id="rect1015"
+           width="34.396698"
+           height="61.497128"
+           x="-185.53371"
+           y="269.565" /></flowRegion><flowPara
+         id="flowPara1017" /></flowRoot>
+    <g
+       aria-label="12"
+       style="font-style:normal;font-variant:normal;font-weight:200;font-stretch:normal;font-size:4.93889px;line-height:6.61458px;font-family:'Sinkin Sans';-inkscape-font-specification:'Sinkin Sans, Ultra-Light';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#aabbcc;fill-opacity:0.577519;stroke:none;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       id="text973"
+       transform="translate(-91.421971,-44.51105)" />
+    <g
+       aria-label="6"
+       style="font-style:normal;font-variant:normal;font-weight:200;font-stretch:normal;font-size:4.93889px;line-height:6.61458px;font-family:'Sinkin Sans';-inkscape-font-specification:'Sinkin Sans, Ultra-Light';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#aabbcc;fill-opacity:0.577519;stroke:none;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       id="text962"
+       transform="translate(-91.421971,-44.51105)" />
+    <g
+       aria-label="3"
+       style="font-style:normal;font-variant:normal;font-weight:200;font-stretch:normal;font-size:4.93889px;line-height:6.61458px;font-family:'Sinkin Sans';-inkscape-font-specification:'Sinkin Sans, Ultra-Light';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#aabbcc;fill-opacity:0.577519;stroke:none;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       id="text966"
+       transform="translate(-91.421971,-44.51105)" />
+    <g
+       aria-label="9"
+       style="font-style:normal;font-variant:normal;font-weight:200;font-stretch:normal;font-size:4.93889px;line-height:6.61458px;font-family:'Sinkin Sans';-inkscape-font-specification:'Sinkin Sans, Ultra-Light';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;text-align:start;letter-spacing:0px;word-spacing:0px;writing-mode:lr-tb;text-anchor:start;fill:#aabbcc;fill-opacity:0.577519;stroke:none;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       id="text970"
+       transform="translate(-91.421971,-44.51105)" />
+    <rect
+       style="opacity:1;fill:#f9f9f9;fill-opacity:1;stroke:none;stroke-width:0.132291;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="hint-hands-shadows-offset-to-east"
+       width="0.99999946"
+       height="1.0000079"
+       x="-98.465729"
+       y="193.46014" />
+    <rect
+       y="193.46014"
+       x="-96.465736"
+       height="1.0000079"
+       width="1.0000083"
+       id="hint-hands-shadow-offset-to-south"
+       style="opacity:1;fill:#f9f9f9;fill-opacity:1;stroke:none;stroke-width:0.132292;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    <rect
+       style="opacity:1;fill:#f9f9f9;fill-opacity:1;stroke:none;stroke-width:0.264583;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="hint-square-clock"
+       width="2.6458333"
+       height="2.6458333"
+       x="-89.465736"
+       y="192.81432" />
+    <g id="ClockFace" transform="translate(-230.46573,160.460142) scale(2.291666667)"><rect width="48" height="48" fill="#9793b5"/><path fill="#56526f" d="M7 4h35v1h-35z M6 5h2v1h-2z M41 5h1v1h-1z M5 6h2v1h-2z M42 6h1v1h-1z M4 7h2v1h-2z M43 7h1v1h-1z M4 8h1v1h-1z M43 8h1v1h-1z M4 9h1v1h-1z M43 9h1v1h-1z M4 10h1v1h-1z M43 10h1v1h-1z M4 11h1v1h-1z M43 11h1v1h-1z M4 12h1v1h-1z M43 12h1v1h-1z M4 13h1v1h-1z M43 13h1v1h-1z M4 14h1v1h-1z M43 14h1v1h-1z M4 15h1v1h-1z M43 15h1v1h-1z M4 16h1v1h-1z M43 16h1v1h-1z M4 17h1v1h-1z M43 17h1v1h-1z M4 18h1v1h-1z M43 18h1v1h-1z M4 19h1v1h-1z M43 19h1v1h-1z M4 20h1v1h-1z M43 20h1v1h-1z M4 21h1v1h-1z M43 21h1v1h-1z M4 22h1v1h-1z M43 22h1v1h-1z M4 23h1v1h-1z M43 23h1v1h-1z M4 24h1v1h-1z M43 24h1v1h-1z M4 25h1v1h-1z M43 25h1v1h-1z M4 26h1v1h-1z M43 26h1v1h-1z M4 27h1v1h-1z M43 27h1v1h-1z M4 28h1v1h-1z M43 28h1v1h-1z M4 29h1v1h-1z M43 29h1v1h-1z M4 30h1v1h-1z M43 30h1v1h-1z M4 31h1v1h-1z M43 31h1v1h-1z M4 32h1v1h-1z M43 32h1v1h-1z M4 33h1v1h-1z M43 33h1v1h-1z M4 34h1v1h-1z M43 34h1v1h-1z M4 35h1v1h-1z M43 35h1v1h-1z M4 36h1v1h-1z M43 36h1v1h-1z M4 37h1v1h-1z M43 37h1v1h-1z M4 38h1v1h-1z M43 38h1v1h-1z M4 39h1v1h-1z M43 39h1v1h-1z M4 40h1v1h-1z M43 40h1v1h-1z M4 41h2v1h-2z M42 41h1v1h-1z M6 42h1v1h-1z M41 42h1v1h-1z M7 43h34v1h-34z"/>
+<path fill="#c9c6d9" d="M8 5h33v1h-33z M42 5h1v1h-1z M7 6h1v1h-1z M41 6h1v1h-1z M43 6h1v1h-1z M6 7h1v1h-1z M42 7h1v1h-1z M44 7h1v1h-1z M5 8h1v1h-1z M44 8h1v1h-1z M5 9h1v1h-1z M44 9h1v1h-1z M5 10h1v1h-1z M44 10h1v1h-1z M5 11h1v1h-1z M44 11h1v1h-1z M5 12h1v1h-1z M44 12h1v1h-1z M5 13h1v1h-1z M44 13h1v1h-1z M5 14h1v1h-1z M44 14h1v1h-1z M5 15h1v1h-1z M44 15h1v1h-1z M5 16h1v1h-1z M44 16h1v1h-1z M5 17h1v1h-1z M44 17h1v1h-1z M5 18h1v1h-1z M44 18h1v1h-1z M5 19h1v1h-1z M44 19h1v1h-1z M5 20h1v1h-1z M44 20h1v1h-1z M5 21h1v1h-1z M44 21h1v1h-1z M5 22h1v1h-1z M44 22h1v1h-1z M5 23h1v1h-1z M44 23h1v1h-1z M5 24h1v1h-1z M44 24h1v1h-1z M5 25h1v1h-1z M44 25h1v1h-1z M5 26h1v1h-1z M44 26h1v1h-1z M5 27h1v1h-1z M44 27h1v1h-1z M5 28h1v1h-1z M44 28h1v1h-1z M5 29h1v1h-1z M44 29h1v1h-1z M5 30h1v1h-1z M44 30h1v1h-1z M5 31h1v1h-1z M44 31h1v1h-1z M5 32h1v1h-1z M44 32h1v1h-1z M5 33h1v1h-1z M44 33h1v1h-1z M5 34h1v1h-1z M44 34h1v1h-1z M5 35h1v1h-1z M44 35h1v1h-1z M5 36h1v1h-1z M44 36h1v1h-1z M5 37h1v1h-1z M44 37h1v1h-1z M5 38h1v1h-1z M44 38h1v1h-1z M5 39h1v1h-1z M44 39h1v1h-1z M5 40h1v1h-1z M44 40h1v1h-1z M6 41h1v1h-1z M43 41h2v1h-2z M5 42h1v1h-1z M7 42h1v1h-1z M42 42h2v1h-2z M6 43h1v1h-1z M41 43h2v1h-2z M7 44h35v1h-35z"/>
+<path fill="#9793b5" d="M8 6h16v1h-16z M25 6h16v1h-16z M7 7h16v1h-16z M26 7h16v1h-16z M6 8h9v1h-9z M16 8h8v1h-8z M25 8h8v1h-8z M34 8h9v1h-9z M6 9h9v1h-9z M34 9h9v1h-9z M6 10h8v1h-8z M35 10h8v1h-8z M6 11h7v1h-7z M36 11h7v1h-7z M6 12h6v1h-6z M37 12h6v1h-6z M6 13h5v1h-5z M38 13h5v1h-5z M6 14h4v1h-4z M39 14h4v1h-4z M6 15h2v1h-2z M41 15h2v1h-2z M6 16h3v1h-3z M40 16h3v1h-3z M6 17h3v1h-3z M40 17h3v1h-3z M6 18h3v1h-3z M40 18h3v1h-3z M6 19h3v1h-3z M40 19h3v1h-3z M6 20h3v1h-3z M40 20h3v1h-3z M6 21h3v1h-3z M40 21h3v1h-3z M6 22h3v1h-3z M40 22h3v1h-3z M6 23h1v1h-1z M8 23h1v1h-1z M40 23h1v1h-1z M42 23h1v1h-1z M6 25h1v1h-1z M8 25h1v1h-1z M40 25h1v1h-1z M42 25h1v1h-1z M6 26h3v1h-3z M40 26h3v1h-3z M6 27h3v1h-3z M40 27h3v1h-3z M6 28h3v1h-3z M40 28h3v1h-3z M6 29h3v1h-3z M40 29h3v1h-3z M6 30h3v1h-3z M40 30h3v1h-3z M6 31h3v1h-3z M40 31h3v1h-3z M6 32h3v1h-3z M40 32h3v1h-3z M6 33h2v1h-2z M41 33h2v1h-2z M6 34h4v1h-4z M39 34h4v1h-4z M6 35h5v1h-5z M38 35h5v1h-5z M6 36h6v1h-6z M37 36h6v1h-6z M6 37h7v1h-7z M36 37h7v1h-7z M6 38h8v1h-8z M35 38h8v1h-8z M6 39h9v1h-9z M34 39h9v1h-9z M6 40h9v1h-9z M16 40h8v1h-8z M25 40h8v1h-8z M34 40h9v1h-9z M7 41h16v1h-16z M26 41h16v1h-16z M8 42h16v1h-16z M25 42h16v1h-16z"/>
+<path fill="#ffffff" d="M24 6h1v1h-1z M23 7h3v1h-3z M15 8h1v1h-1z M24 8h1v1h-1z M33 8h1v1h-1z M8 15h1v1h-1z M40 15h1v1h-1z M7 23h1v1h-1z M41 23h1v1h-1z M6 24h3v1h-3z M40 24h3v1h-3z M7 25h1v1h-1z M41 25h1v1h-1z M8 33h1v1h-1z M40 33h1v1h-1z M15 40h1v1h-1z M24 40h1v1h-1z M33 40h1v1h-1z M23 41h3v1h-3z M24 42h1v1h-1z"/>
+<path fill="#817d9b" d="M15 9h19v1h-19z M14 10h21v1h-21z M13 11h23v1h-23z M12 12h25v1h-25z M11 13h27v1h-27z M10 14h29v1h-29z M9 15h31v1h-31z M9 16h31v1h-31z M9 17h31v1h-31z M9 18h31v1h-31z M9 19h31v1h-31z M9 20h31v1h-31z M9 21h31v1h-31z M9 22h31v1h-31z M9 23h31v1h-31z M9 24h31v1h-31z M9 25h31v1h-31z M9 26h31v1h-31z M9 27h31v1h-31z M9 28h31v1h-31z M9 29h31v1h-31z M9 30h31v1h-31z M9 31h31v1h-31z M9 32h31v1h-31z M9 33h31v1h-31z M10 34h29v1h-29z M11 35h27v1h-27z M12 36h25v1h-25z M13 37h23v1h-23z M14 38h21v1h-21z M15 39h19v1h-19z"/></g>
+    <g
+       id="MinuteHand">
+      <rect
+         y="215.46014"
+         x="-109.46574"
+         height="54.999989"
+         width="14"
+         id="rect1558"
+         style="fill:none;fill-opacity:0.264228;fill-rule:evenodd;stroke:none;stroke-width:1.10023;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:normal" />
+      <path
+         id="rect2"
+         style="fill:#cac8dc;fill-opacity:1;fill-rule:evenodd;stroke-width:1.10024;stroke-linejoin:round"
+         d="m -108.46573,219.46015 h 12.000002 l -5.000002,49 c -1.4038,1.5e-4 -1.26666,-10e-6 -2,0 z"
+         sodipodi:nodetypes="ccccc" />
+    </g>
+    <g
+       id="HourHand"
+       transform="translate(14.999996)">
+      <rect
+         y="215.46014"
+         x="-109.46574"
+         height="54.999989"
+         width="14"
+         id="rect3"
+         style="fill:none;fill-opacity:0.264228;fill-rule:evenodd;stroke:none;stroke-width:1.10023;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:normal" />
+      <path
+         id="path3"
+         style="fill:#cac8dc;fill-opacity:1;fill-rule:evenodd;stroke-width:1.07089;stroke-linejoin:round"
+         d="m -108.46574,219.46015 h 12.000015 l -4.999995,36 h -2 z"
+         sodipodi:nodetypes="ccccc" />
+    </g>
+    <g
+       id="SecondHand"
+       transform="translate(29.999996)">
+      <rect
+         y="215.46014"
+         x="-109.46574"
+         height="54.999989"
+         width="14"
+         id="rect4"
+         style="fill:none;fill-opacity:0.264228;fill-rule:evenodd;stroke:none;stroke-width:1.10023;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:normal" />
+      <path
+         id="path4"
+         style="fill:#313353;fill-opacity:1;fill-rule:evenodd;stroke-width:1.10023;stroke-linejoin:round"
+         d="m -103.46573,221.46016 h 2.00001 v 48 h -2.00001 z"
+         sodipodi:nodetypes="ccccc" />
+    </g>
+    <g
+       id="SecondHandShadow2"
+       transform="translate(44.999996)">
+      <rect
+         y="215.46014"
+         x="-109.46574"
+         height="54.999989"
+         width="14"
+         id="rect9"
+         style="fill:none;fill-opacity:0.264228;fill-rule:evenodd;stroke:none;stroke-width:1.10023;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:normal" />
+      <path
+         id="path9"
+         style="opacity:0.3;fill:#373653;fill-opacity:1;fill-rule:evenodd;stroke-width:1.10023;stroke-linejoin:round"
+         d="m -102.96573,219.46015 h 1.00001 v 46.99999 h -1.00001 z"
+         sodipodi:nodetypes="ccccc" />
+    </g>
+    <g
+       id="HourHandShadow"
+       transform="translate(59.999996)">
+      <rect
+         y="215.46014"
+         x="-109.46574"
+         height="54.999989"
+         width="14"
+         id="rect10"
+         style="fill:none;fill-opacity:0.264228;fill-rule:evenodd;stroke:none;stroke-width:1.10023;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:normal" />
+      <path
+         id="path10"
+         style="opacity:0.3;fill:#373653;fill-opacity:1;fill-rule:evenodd;stroke-width:1.07089;stroke-linejoin:round"
+         d="m -107.46573,219.46015 h 9.999996 l -3.999996,36 h -2 z"
+         sodipodi:nodetypes="ccccc" />
+    </g>
+    <g
+       id="MinuteHandShadow"
+       transform="translate(77.999999)">
+      <rect
+         y="215.46014"
+         x="-109.46574"
+         height="54.999989"
+         width="14"
+         id="rect11"
+         style="fill:none;fill-opacity:0.264228;fill-rule:evenodd;stroke:none;stroke-width:1.10023;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:normal" />
+      <path
+         id="path11"
+         style="opacity:0.3;fill:#373653;fill-opacity:1;fill-rule:evenodd;stroke-width:1.10023;stroke-linejoin:round"
+         d="m -107.46573,219.46014 h 9.999996 l -3.999996,49 h -2 z"
+         sodipodi:nodetypes="ccccc" />
+    </g>
+    <ellipse
+       style="fill:#686ab1;fill-opacity:1;stroke:none;stroke-width:5;paint-order:stroke fill markers"
+       id="HandCenterScrew"
+       cx="-62.365726"
+       cy="175.46014"
+       rx="4"
+       ry="4" />
+  </g>
+</svg>
