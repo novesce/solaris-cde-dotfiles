@@ -1,6 +1,6 @@
 pkgbase = solaris-cde-dotfiles
 	pkgdesc = Solaris CDE appearance, Front Panel and app themes for Plasma 6
-	pkgver = 1.4.0
+	pkgver = 1.4.1
 	pkgrel = 1
 	url = https://github.com/novesce/solaris-cde-dotfiles
 	install = solaris-cde-dotfiles.install

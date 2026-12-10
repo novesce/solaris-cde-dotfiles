@@ -2,14 +2,14 @@
 set -euo pipefail
 
 usage() {
-    printf '%s\n' 'Usage: solaris-cde-apply [--desktop-only | --apps-only | --vivaldi-only | --with-login]'
+    printf '%s\n' 'Usage: solaris-cde-apply [--desktop-only | --session-defaults | --apps-only | --vivaldi-only | --with-login]'
 }
 
 mode=${1:-}
 if [[ $# -gt 1 ]]; then usage >&2; exit 2; fi
 case "$mode" in
     -h|--help) usage; exit 0 ;;
-    ''|--desktop-only|--apps-only|--vivaldi-only|--with-login) ;;
+    ''|--desktop-only|--session-defaults|--apps-only|--vivaldi-only|--with-login) ;;
     *) usage >&2; exit 2 ;;
 esac
 if (( EUID == 0 )); then
@@ -30,6 +30,11 @@ flock -n 9 || { printf '%s\n' 'Solaris CDE setup is already running.' >&2; exit 
 
 if [[ "$mode" == --vivaldi-only ]]; then
     exec python "$share/configure.py" vivaldi
+fi
+if [[ "$mode" == --session-defaults ]]; then
+    python "$share/configure.py" session-defaults
+    printf '%s\n' 'Solaris CDE workspaces and Konsole defaults applied.'
+    exit 0
 fi
 
 if [[ "$mode" != --apps-only ]]; then
@@ -72,7 +77,6 @@ if [[ "$mode" != --apps-only ]]; then
     kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "$wallpaper_url"
     kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key FillMode 2
     qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure
-    python "$share/configure.py" workspace
     python "$share/configure.py" desktop-apps
     printf 'Desktop and lock screen configured. Original settings saved in %s.\n' "$backup"
 fi

@@ -10,6 +10,7 @@ import shutil
 import stat
 import subprocess
 from tempfile import NamedTemporaryFile
+from time import sleep
 
 ASSETS = Path(__file__).resolve().parent
 HOME = Path.home()
@@ -24,12 +25,22 @@ def command(*args):
     return subprocess.run(args, check=True, text=True, capture_output=True).stdout
 
 
+def read_workspaces():
+    for attempt in range(20):
+        try:
+            data = json.loads(command("busctl", "--user", "--json=short", "get-property", *KWIN, "desktops"))
+            return sorted(data["data"])
+        except subprocess.CalledProcessError:
+            if attempt == 19:
+                raise
+            sleep(0.25)
+
+
 def workspaces():
     STATE.mkdir(parents=True, exist_ok=True)
     with (STATE / "workspaces.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        data = json.loads(command("busctl", "--user", "--json=short", "get-property", *KWIN, "desktops"))
-        desktops = sorted(data["data"])
+        desktops = read_workspaces()
         names = ("One", "Two", "Three", "Four")
         for position, name in enumerate(names):
             if position >= len(desktops):
@@ -42,7 +53,8 @@ def workspaces():
             configured_name = command("kreadconfig6", "--file", "kwinrc", "--group", "Desktops", "--key", f"Name_{index}").strip()
             if not configured_name or current_name in (f"Desktop {index}", f"Workspace {index}", ""):
                 command("busctl", "--user", "call", *KWIN, "setDesktopName", "ss", desktop_id, name)
-        if len(desktops) <= len(names):
+        rows = command("busctl", "--user", "get-property", *KWIN, "rows").strip()
+        if len(desktops) <= len(names) and rows != "u 2":
             command("busctl", "--user", "set-property", *KWIN, "rows", "u", "2")
 
 
@@ -150,16 +162,32 @@ def gtk_close_button():
             command("kwriteconfig6", *args, current + ",close")
 
 
-def desktop_apps():
+def konsole_defaults():
+    file = "konsolerc"
+    read = ("kreadconfig6", "--file", file, "--group")
+    profile = command(*read, "Desktop Entry", "--key", "DefaultProfile").strip()
+    default_profile = profile if profile == "Solaris9Dtterm.profile" else "Solaris9Modern.profile"
     settings = (
-        ("konsolerc", "Desktop Entry", "DefaultProfile", "Solaris9Modern.profile"),
-        ("konsolerc", "KonsoleWindow", "RememberWindowSize", "false"),
-        ("konsolerc", "MainWindow", "MenuBar", "Enabled"),
-        ("dolphinrc", "UiSettings", "ColorScheme", "SolarisCDEFileManager"),
+        ("Desktop Entry", "DefaultProfile", default_profile),
+        ("KonsoleWindow", "RememberWindowSize", "false"),
+        ("MainWindow", "MenuBar", "Enabled"),
     )
-    for file, group, key, value in settings:
-        backup_file(CONFIG / file, STATE / "original-desktop-apps" / file)
-        command("kwriteconfig6", "--file", file, "--group", group, "--key", key, value)
+    for group, key, value in settings:
+        if command(*read, group, "--key", key).strip() != value:
+            backup_file(CONFIG / file, STATE / "original-desktop-apps" / file)
+            command("kwriteconfig6", "--file", file, "--group", group, "--key", key, value)
+
+
+def session_defaults():
+    konsole_defaults()
+    workspaces()
+
+
+def desktop_apps():
+    session_defaults()
+    file = "dolphinrc"
+    backup_file(CONFIG / file, STATE / "original-desktop-apps" / file)
+    command("kwriteconfig6", "--file", file, "--group", "UiSettings", "--key", "ColorScheme", "SolarisCDEFileManager")
     gtk_appearance()
     vivaldi_defaults()
 
@@ -252,20 +280,23 @@ def spicetify():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("component", choices=("workspace", "desktop-apps", "panel-defaults", "app-appearance", "gtk-buttons",
+    parser.add_argument("component", choices=("workspace", "desktop-apps", "session-defaults", "panel-defaults", "app-appearance", "gtk-buttons",
                                               "vivaldi", "vivaldi-defaults", "apps"))
     args = parser.parse_args()
     if args.component != "apps":
         try:
             if args.component == "workspace":
                 workspaces()
+            elif args.component == "session-defaults":
+                session_defaults()
             elif args.component == "panel-defaults":
-                workspaces()
+                session_defaults()
                 gtk_appearance()
                 vivaldi_defaults()
             elif args.component == "app-appearance":
                 theme = command("kreadconfig6", "--file", "kdeglobals", "--group", "KDE", "--key", "LookAndFeelPackage")
                 if theme.strip() == "org.novesce.solariscde.desktop":
+                    session_defaults()
                     gtk_appearance()
                     vivaldi_defaults()
             elif args.component == "vivaldi":

@@ -18,7 +18,7 @@ From a Plasma terminal, `solaris-cde-apply --desktop-only` is the alternative th
 
 The desktop layout and terminal setup apply the CDE title-bar colors, bevels, and pixel font to GTK 3 and GTK 4. If you apply the theme’s appearance only, the GTK styling is applied when you next sign in. Reopen running GTK apps to see their updated fonts and title bars.
 
-The terminal setup selects the `Solaris 9 Modern` Konsole profile, which uses the Solaris indigo palette and a wider terminal with 14 px Lucida Typewriter. The white `Solaris 9 dtterm` profile remains available in Konsole. Dolphin uses the bundled `Solaris CDE File Manager` scheme.
+The Front Panel and the Solaris CDE sign-in setup both configure the four workspaces and select the `Solaris 9 Modern` Konsole profile. It uses the Solaris indigo palette and a wider terminal with 14 px Lucida Typewriter. If you have already selected the white `Solaris 9 dtterm` profile, the setup keeps it selected. Run `solaris-cde-apply --session-defaults` to apply the workspaces and Konsole profile immediately while keeping your panels and widgets. Reopen Konsole to load the updated profile. The full terminal setup also applies the bundled `Solaris CDE File Manager` scheme to Dolphin.
 
 The desktop layout creates the laptop’s top bar with the CDE Applications icon, quick launchers, a text task list, and the system tray. The setup retains custom workspace names and extra workspaces. The dock gets a crimson frame when it has focus or when the current workspace has no visible application windows. Plasma's default Meta+Alt+P shortcut cycles focus through the panels.
 

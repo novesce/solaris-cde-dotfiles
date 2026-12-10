@@ -17,7 +17,6 @@ PlasmoidItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     preferredRepresentation: fullRepresentation
     property bool minimized: false
-    readonly property var panelConfig: Plasmoid.configuration
     readonly property string setupCommand: "/usr/bin/python /usr/share/solaris-cde/configure.py panel-defaults"
     Layout.minimumWidth: minimized ? 72 : 670
     Layout.preferredWidth: minimized ? 72 : 954
@@ -85,21 +84,13 @@ PlasmoidItem {
         engine: "executable"
         onNewData: (source, data) => {
             commands.disconnectSource(source);
-            if (source === root.setupCommand) {
-                if (data["exit code"] === 0) {
-                    root.panelConfig.workspaceDefaultsApplied = true;
-                } else {
-                    console.warn("Solaris Front Panel setup: " + data.stderr);
-                }
+            if (source === root.setupCommand && data["exit code"] !== 0) {
+                console.warn("Solaris Front Panel setup: " + data.stderr);
             }
         }
     }
 
-    Component.onCompleted: {
-        if (!panelConfig.workspaceDefaultsApplied) {
-            commands.connectSource(setupCommand);
-        }
-    }
+    Component.onCompleted: commands.connectSource(setupCommand)
 
     TaskManager.VirtualDesktopInfo {
         id: desktops

@@ -1,5 +1,5 @@
 pkgname=solaris-cde-dotfiles
-pkgver=1.4.0
+pkgver=1.4.1
 pkgrel=1
 pkgdesc='Solaris CDE appearance, Front Panel and app themes for Plasma 6'
 arch=('any')
