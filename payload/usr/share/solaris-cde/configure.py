@@ -67,6 +67,18 @@ def running(process_name):
     ).returncode == 0
 
 
+def desktop_apps():
+    settings = (
+        ("konsolerc", "Desktop Entry", "DefaultProfile", "Solaris9Modern.profile"),
+        ("konsolerc", "KonsoleWindow", "RememberWindowSize", "false"),
+        ("konsolerc", "MainWindow", "MenuBar", "Enabled"),
+        ("dolphinrc", "UiSettings", "ColorScheme", "SolarisCDEFileManager"),
+    )
+    for file, group, key, value in settings:
+        backup_file(CONFIG / file, STATE / "original-desktop-apps" / file)
+        command("kwriteconfig6", "--file", file, "--group", group, "--key", key, value)
+
+
 def vivaldi():
     if not any(shutil.which(name) for name in ("vivaldi", "vivaldi-stable")):
         print("Vivaldi theme installed. Vivaldi is optional.")
@@ -134,11 +146,14 @@ def spicetify():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("component", choices=("workspace", "apps"))
+    parser.add_argument("component", choices=("workspace", "desktop-apps", "apps"))
     args = parser.parse_args()
-    if args.component == "workspace":
+    if args.component in ("workspace", "desktop-apps"):
         try:
-            workspaces()
+            if args.component == "workspace":
+                workspaces()
+            else:
+                desktop_apps()
         except subprocess.CalledProcessError as exc:
             raise SystemExit(exc.stderr.strip() or str(exc)) from exc
         return 0

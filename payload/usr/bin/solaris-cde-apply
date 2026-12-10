@@ -69,6 +69,7 @@ if [[ "$mode" != --apps-only ]]; then
     kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key FillMode 2
     qdbus6 org.kde.KWin /KWin org.kde.KWin.reconfigure
     python "$share/configure.py" workspace
+    python "$share/configure.py" desktop-apps
     printf 'Desktop and lock screen configured. Original settings saved in %s.\n' "$backup"
 fi
 

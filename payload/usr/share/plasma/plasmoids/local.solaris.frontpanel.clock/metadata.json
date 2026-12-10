@@ -6,7 +6,7 @@
         "Description": "A beveled launcher and workspace switch based on the CDE Front Panel",
         "Icon": "preferences-desktop-virtual",
         "License": "LGPL-2.1-or-later",
-        "Version": "1.7"
+        "Version": "1.8"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }

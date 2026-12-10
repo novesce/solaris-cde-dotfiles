@@ -1,0 +1,16 @@
+{
+  "preset": "transgender",
+  "mode": "rgb",
+  "auto_detect_light_dark": true,
+  "light_dark": "dark",
+  "lightness_per_theme": {
+    "light": 0.46,
+    "dark": 0.55
+  },
+  "color_align": {
+    "mode": "horizontal"
+  },
+  "backend": "fastfetch",
+  "args": "--config /usr/share/solaris-cde/hyfetch/fastfetch.jsonc",
+  "pride_month_disable": false
+}

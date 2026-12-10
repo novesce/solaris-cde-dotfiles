@@ -1,5 +1,5 @@
 pkgname=solaris-cde-dotfiles
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Solaris CDE appearance, Front Panel and app themes for Plasma 6'
 arch=('any')
@@ -15,7 +15,9 @@ optdepends=('plasma-login-manager: greeter palette and wallpaper support'
             'print-manager: printer control in the Front Panel'
             'vivaldi: apply the included browser theme'
             'spotify: use the included Spotify theme'
-            'spicetify-cli: apply the Spotify theme')
+            'spicetify-cli: apply the Spotify theme'
+            'hyfetch: render the optional trans preset'
+            'fastfetch: compact backend for the Hyfetch preset')
 install=solaris-cde-dotfiles.install
 options=('!strip' '!debug')
 

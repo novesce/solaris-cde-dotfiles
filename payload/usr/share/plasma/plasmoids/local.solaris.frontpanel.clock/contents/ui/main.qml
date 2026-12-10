@@ -31,6 +31,7 @@ PlasmoidItem {
         when: root.panelContainment !== null && Plasmoid.location === PlasmaCore.Types.BottomEdge
     }
 
+    readonly property string terminalCommand: "konsole --show-menubar --hide-toolbars"
     readonly property date now: new Date(dateTimer.milliseconds)
     readonly property string guide: "https://docs.oracle.com/cd/E19253-01/806-4743/frontpanelusing-111/index.html"
     readonly property var controlsLeft: [
@@ -45,7 +46,7 @@ PlasmoidItem {
         ]},
         { name: "Applications", icon: "editor", action: "kwrite", entries: [
             ["Text Editor", "editor", "kwrite"],
-            ["Terminal", "terminal", "konsole"],
+            ["Terminal", "terminal", root.terminalCommand],
             ["Application Menu", "applications", "menu"]
         ]},
         { name: "Mail", icon: "mail", width: 56, action: "kde-open mailto:", entries: [
@@ -63,7 +64,7 @@ PlasmoidItem {
         ]},
         { name: "Performance Meter", icon: "performance", width: 60, action: "plasma-systemmonitor", entries: [
             ["Performance", "monitor", "plasma-systemmonitor"],
-            ["This Host", "terminal", "konsole"],
+            ["This Host", "terminal", root.terminalCommand],
             ["System Information", "applications", "kinfocenter"]
         ]},
         { name: "Help", icon: "help", action: "help", entries: [

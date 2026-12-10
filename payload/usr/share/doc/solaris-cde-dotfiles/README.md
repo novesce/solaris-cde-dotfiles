@@ -16,7 +16,17 @@ Open **System Settings → Appearance → Global Theme** and select **Solaris CD
 
 From a Plasma terminal, `solaris-cde-apply --desktop-only` is the alternative that keeps your existing taskbar widgets and sets up the four workspaces and the lock wallpaper. Run `solaris-cde-apply --with-login` to also apply installed app themes and configure the active display manager with sudo.
 
+The terminal setup selects the `Solaris 9 Modern` Konsole profile, which uses the Solaris indigo palette and a wider terminal with 14 px Lucida Typewriter. The white `Solaris 9 dtterm` profile remains available in Konsole. Dolphin uses the bundled `Solaris CDE File Manager` scheme.
+
 The dock sits at the bottom and the taskbar auto-hides at the top. The terminal setup retains custom workspace names and names stock workspaces One through Four. The dock gets a crimson frame when it has focus or when the current workspace has no visible application windows. Plasma's default Meta+Alt+P shortcut cycles focus through the panels.
+
+## Hyfetch
+
+The optional trans preset uses truecolor stripes and a compact Fastfetch layout sized for the modern terminal profile. With Hyfetch and Fastfetch installed, run this in Konsole.
+
+```bash
+hyfetch --config-file=/usr/share/solaris-cde/hyfetch/transgender.json
+```
 
 ## Login screen
 

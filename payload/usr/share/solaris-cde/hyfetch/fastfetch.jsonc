@@ -1,0 +1,36 @@
+{
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    {
+      "type": "display",
+      "key": "Display",
+      "format": "{scaled-width}×{scaled-height} @ {refresh-rate} Hz"
+    },
+    "de",
+    "wm",
+    "wmtheme",
+    { "type": "theme", "format": "{theme1}" },
+    "icons",
+    { "type": "font", "format": "{font1}" },
+    "cursor",
+    "terminal",
+    { "type": "terminalfont", "format": "{name} ({size})" },
+    "cpu",
+    "gpu",
+    "memory",
+    "swap",
+    { "type": "disk", "key": "Disk ({mountpoint:20})", "format": "{size-used} / {size-total}" },
+    "localip",
+    { "type": "battery", "key": "Battery", "format": "{capacity}% {status}" },
+    "locale",
+    "break",
+    "colors"
+  ]
+}
