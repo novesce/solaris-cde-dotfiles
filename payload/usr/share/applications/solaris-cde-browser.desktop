@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Web Browser
+Icon=web-browser
+Exec=solaris-cde-browser %U
+NoDisplay=true

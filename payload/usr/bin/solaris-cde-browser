@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-if command -v vivaldi >/dev/null 2>&1; then
-    exec vivaldi "$@"
-elif command -v vivaldi-stable >/dev/null 2>&1; then
-    exec vivaldi-stable "$@"
-fi
+for browser in vivaldi vivaldi-stable; do
+    if command -v "$browser" >/dev/null 2>&1; then
+        /usr/bin/python /usr/share/solaris-cde/configure.py vivaldi-defaults
+        exec "$browser" "$@"
+    fi
+done
 if browser=$(xdg-settings get default-web-browser 2>/dev/null) && [[ -n "$browser" ]]; then
     exec kstart --application "$browser"
 fi

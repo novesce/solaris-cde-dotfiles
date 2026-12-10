@@ -107,34 +107,7 @@
          id="rect1088"
          style="opacity:1;fill:#b24d7a;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.56607;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
          class="ColorScheme-ViewHover" />
-      <rect
-         style="opacity:1;fill:#59243e;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.19734;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect1099"
-         width="5"
-         height="1"
-         x="46.233971"
-         y="441.31601" />
-      <rect
-         y="437.31601"
-         x="50.233971"
-         height="3.9999919"
-         width="1.0000007"
-         id="rect1101"
-         style="opacity:1;fill:#59243e;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3.89876;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal" />
-      <rect
-         style="opacity:1;fill:#deadc6;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:4.08906;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect1097"
-         width="1.0000004"
-         height="6"
-         x="45.233971"
-         y="436.31601" />
-      <rect
-         y="436.31601"
-         x="46.233971"
-         height="1"
-         width="5.000001"
-         id="rect1095"
-         style="opacity:1;fill:#deadc6;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.20841;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal" />
+      <path d="M 44.733971,435.816010 l 7,7 m 0,-7 l -7,7" fill="none" stroke="#ffffff" stroke-width="1.6" />
     </g>
     <g
        id="pressed-center"
@@ -179,38 +152,7 @@
          height="1.0000004"
          x="46.233974"
          y="438.97702" />
-      <rect
-         class="ColorScheme-ViewHover"
-         style="opacity:1;fill:#c89cb2;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.413525;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect25"
-         width="5.0000005"
-         height="1.0000002"
-         x="53.233974"
-         y="427.97702" />
-      <rect
-         class="ColorScheme-ViewHover"
-         style="opacity:1;fill:#c89cb2;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.452994;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect26"
-         width="1.0000004"
-         height="6.0000019"
-         x="52.233974"
-         y="427.97702" />
-      <rect
-         class="ColorScheme-ViewHover"
-         style="opacity:1;fill:#4a1e33;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.369868;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect27"
-         width="1.0000004"
-         height="4.000001"
-         x="57.233974"
-         y="428.97702" />
-      <rect
-         class="ColorScheme-ViewHover"
-         style="opacity:1;fill:#4a1e33;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.413525;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect28"
-         width="5"
-         height="1.0000002"
-         x="53.233974"
-         y="432.97702" />
+      <path d="M 51.733967,427.477020 l 7,7 m 0,-7 l -7,7" fill="none" stroke="#ffffff" stroke-width="1.6" />
     </g>
     <g
        id="hover-center"
@@ -223,34 +165,7 @@
          height="18.000004"
          x="45.233971"
          y="388.97702" />
-      <rect
-         y="399.97702"
-         x="53.233971"
-         height="1"
-         width="4.9999995"
-         id="rect4558"
-         style="fill:#4a1e33;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.19734;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal" />
-      <rect
-         style="fill:#4a1e33;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3.89875;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect4560"
-         width="1.0000012"
-         height="3.9999986"
-         x="57.233971"
-         y="395.97702" />
-      <rect
-         y="394.97702"
-         x="52.233971"
-         height="5.9999995"
-         width="1.0000008"
-         id="rect4564"
-         style="fill:#c89cb2;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:4.08904;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal" />
-      <rect
-         style="fill:#c89cb2;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.20841;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect4566"
-         width="5.000001"
-         height="1"
-         x="53.233971"
-         y="394.97702" />
+      <path d="M 51.733971,394.477020 l 7,7 m 0,-7 l -7,7" fill="none" stroke="#ffffff" stroke-width="1.6" />
     </g>
     <g
        id="inactive-center"
@@ -263,34 +178,7 @@
          id="rect5"
          style="opacity:1;fill:#aeb2c3;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.56607;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
          class="ColorScheme-ViewHover" />
-      <rect
-         style="opacity:1;fill:#5a636b;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.19734;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect6"
-         width="4.9999995"
-         height="1"
-         x="46.233971"
-         y="441.31601" />
-      <rect
-         y="437.31601"
-         x="50.233971"
-         height="3.9999943"
-         width="1.0000007"
-         id="rect7"
-         style="opacity:1;fill:#5a636b;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3.89876;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal" />
-      <rect
-         style="opacity:1;fill:#dedee7;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:4.08906;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect8"
-         width="1.0000004"
-         height="6.0000014"
-         x="45.233971"
-         y="436.31601" />
-      <rect
-         y="436.31601"
-         x="46.233971"
-         height="1"
-         width="4.9999995"
-         id="rect9"
-         style="opacity:1;fill:#dedee7;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.20841;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal" />
+      <path d="M 44.733971,435.816010 l 7,7 m 0,-7 l -7,7" fill="none" stroke="#32353d" stroke-width="1.6" />
     </g>
     <g
        id="pressed-inactive-center"
@@ -335,38 +223,7 @@
          height="1.0000004"
          x="46.233971"
          y="438.97702" />
-      <rect
-         class="ColorScheme-ViewHover"
-         style="opacity:1;fill:#c8c8d0;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.640632;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect29"
-         width="5"
-         height="1.0000005"
-         x="53.233974"
-         y="427.97702" />
-      <rect
-         class="ColorScheme-ViewHover"
-         style="opacity:1;fill:#c8c8d0;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.701777;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect30"
-         width="1.0000004"
-         height="5.9999976"
-         x="52.233974"
-         y="427.97702" />
-      <rect
-         class="ColorScheme-ViewHover"
-         style="opacity:1;fill:#515960;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.640632;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect31"
-         width="4.9999986"
-         height="1.0000005"
-         x="53.233974"
-         y="432.97702" />
-      <rect
-         class="ColorScheme-ViewHover"
-         style="opacity:1;fill:#515960;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.572999;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect32"
-         width="1.0000004"
-         height="4.0000024"
-         x="57.233974"
-         y="428.97702" />
+      <path d="M 51.733963,427.477020 l 7,7 m 0,-7 l -7,7" fill="none" stroke="#32353d" stroke-width="1.6" />
     </g>
     <g
        id="hover-inactive-center"
@@ -379,34 +236,7 @@
          height="18.000004"
          x="45.233971"
          y="388.97702" />
-      <rect
-         y="399.97702"
-         x="53.233971"
-         height="1"
-         width="4.999999"
-         id="rect17"
-         style="fill:#515960;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.19734;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal" />
-      <rect
-         style="fill:#515960;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:3.89877;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect18"
-         width="1.0000012"
-         height="4.0000296"
-         x="57.233967"
-         y="395.97699" />
-      <rect
-         y="394.97702"
-         x="52.233967"
-         height="5.9999981"
-         width="1.0000008"
-         id="rect19"
-         style="fill:#c8c8d0;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:4.08904;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal" />
-      <rect
-         style="fill:#c8c8d0;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:2.20841;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal"
-         id="rect20"
-         width="4.999999"
-         height="1"
-         x="53.233971"
-         y="394.97702" />
+      <path d="M 51.733971,394.477020 l 7,7 m 0,-7 l -7,7" fill="none" stroke="#32353d" stroke-width="1.6" />
     </g>
   </g>
 </svg>

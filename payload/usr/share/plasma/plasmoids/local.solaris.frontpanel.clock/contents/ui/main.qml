@@ -18,7 +18,7 @@ PlasmoidItem {
     preferredRepresentation: fullRepresentation
     property bool minimized: false
     readonly property var panelConfig: Plasmoid.configuration
-    readonly property bool performanceEnabled: panelConfig.performanceEnabled ?? false
+    readonly property string setupCommand: "/usr/bin/python /usr/share/solaris-cde/configure.py panel-defaults"
     Layout.minimumWidth: minimized ? 72 : 670
     Layout.preferredWidth: minimized ? 72 : 954
     Layout.maximumWidth: minimized ? 72 : 954
@@ -83,7 +83,22 @@ PlasmoidItem {
     Plasma5Support.DataSource {
         id: commands
         engine: "executable"
-        onNewData: (source, data) => { commands.disconnectSource(source); }
+        onNewData: (source, data) => {
+            commands.disconnectSource(source);
+            if (source === root.setupCommand) {
+                if (data["exit code"] === 0) {
+                    root.panelConfig.workspaceDefaultsApplied = true;
+                } else {
+                    console.warn("Solaris Front Panel setup: " + data.stderr);
+                }
+            }
+        }
+    }
+
+    Component.onCompleted: {
+        if (!panelConfig.workspaceDefaultsApplied) {
+            commands.connectSource(setupCommand);
+        }
     }
 
     TaskManager.VirtualDesktopInfo {
@@ -130,7 +145,6 @@ PlasmoidItem {
         } else if (action === "menu") {
             root.call("org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell", "activateLauncherMenu", "", []);
         } else if (action === "plasma-systemmonitor") {
-            panelConfig.performanceEnabled = true;
             commands.connectSource("kstart -- plasma-systemmonitor");
         } else if (action === "printer") {
             commands.connectSource("kstart -- kdialog --msgbox 'This computer has no print manager installed.'");
@@ -232,7 +246,7 @@ PlasmoidItem {
                 Loader {
                     id: performanceMeter
                     readonly property PerformanceMeter meter: item as PerformanceMeter
-                    active: tile.control.icon === "performance" && root.performanceEnabled && !root.minimized
+                    active: tile.control.icon === "performance" && !root.minimized
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.horizontalCenterOffset: -3
                     anchors.bottom: meterLabels.top

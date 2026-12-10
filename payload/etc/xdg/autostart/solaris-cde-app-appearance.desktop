@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Solaris CDE App Appearance
+Exec=/usr/bin/python /usr/share/solaris-cde/configure.py app-appearance
+OnlyShowIn=KDE;
+NoDisplay=true

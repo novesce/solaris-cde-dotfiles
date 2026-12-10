@@ -2,14 +2,14 @@
 set -euo pipefail
 
 usage() {
-    printf '%s\n' 'Usage: solaris-cde-apply [--desktop-only | --apps-only | --with-login]'
+    printf '%s\n' 'Usage: solaris-cde-apply [--desktop-only | --apps-only | --vivaldi-only | --with-login]'
 }
 
 mode=${1:-}
 if [[ $# -gt 1 ]]; then usage >&2; exit 2; fi
 case "$mode" in
     -h|--help) usage; exit 0 ;;
-    ''|--desktop-only|--apps-only|--with-login) ;;
+    ''|--desktop-only|--apps-only|--vivaldi-only|--with-login) ;;
     *) usage >&2; exit 2 ;;
 esac
 if (( EUID == 0 )); then
@@ -27,6 +27,10 @@ umask 077
 mkdir -p "$state" "$config"
 exec 9>"$state/apply.lock"
 flock -n 9 || { printf '%s\n' 'Solaris CDE setup is already running.' >&2; exit 1; }
+
+if [[ "$mode" == --vivaldi-only ]]; then
+    exec python "$share/configure.py" vivaldi
+fi
 
 if [[ "$mode" != --apps-only ]]; then
     if ! busctl --user status org.kde.plasmashell >/dev/null 2>&1 ||
@@ -61,7 +65,7 @@ if [[ "$mode" != --apps-only ]]; then
     decoration=org.kde.kdecoration2
     for key in ButtonsOnLeft ButtonsOnRight; do
         value=$(kreadconfig6 --file "$layouts/defaults" --group kwinrc --group "$decoration" --key "$key")
-        kwriteconfig6 --file kwinrc --group "$decoration" --key "$key" "$value"
+        kwriteconfig6 --notify --file kwinrc --group "$decoration" --key "$key" "$value"
     done
 
     kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image

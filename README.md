@@ -12,17 +12,19 @@ cd solaris-cde-dotfiles
 makepkg -si
 ```
 
-Open **System Settings → Appearance → Global Theme** and select **Solaris CDE**. The appearance settings apply the Solaris palette, Plasma style, icon theme, Lucida fonts, and window decoration. In **Choose what to apply**, select **Desktop layout** for the Front Panel, Patchouli wallpaper, and auto-hiding top taskbar. Choose the titlebar layout option to apply the CDE button placement. Plasma replaces your current panels and desktop widgets when you select a desktop layout.
+Open **System Settings → Appearance → Global Theme** and select **Solaris CDE**. In **Choose what to apply**, select **Desktop layout** for the Front Panel, the One, Two, Three, and Four workspaces, the Patchouli wallpaper, and the auto-hiding top taskbar. Select the title-bar layout to put the one-click Close button on the top left and Minimize and Maximize on the right. Plasma replaces your current panels and desktop widgets when you select a desktop layout.
 
 From a Plasma terminal, `solaris-cde-apply --desktop-only` is the alternative that keeps your existing taskbar widgets and sets up the four workspaces and the lock wallpaper. Run `solaris-cde-apply --with-login` to also apply installed app themes and configure the active display manager with sudo.
 
-The terminal setup selects the `Solaris 9 Modern` Konsole profile, which uses the Solaris indigo palette and a wider terminal with 14 px Lucida Typewriter. The white `Solaris 9 dtterm` profile remains available in Konsole. Dolphin uses the bundled `Solaris CDE File Manager` scheme. The setup also applies the CDE title-bar colors, bevels, and pixel font to GTK 3 and GTK 4. A session unit restores the GTK Close button when Plasma syncs the stock CDE button layout. Reopen running GTK apps to see their updated fonts and title bars.
+The desktop layout and terminal setup apply the CDE title-bar colors, bevels, and pixel font to GTK 3 and GTK 4. If you apply the theme’s appearance only, the GTK styling is applied when you next sign in. Reopen running GTK apps to see their updated fonts and title bars.
 
-The dock sits at the bottom and the taskbar auto-hides at the top. The terminal setup retains custom workspace names and names stock workspaces One through Four. The dock gets a crimson frame when it has focus or when the current workspace has no visible application windows. Plasma's default Meta+Alt+P shortcut cycles focus through the panels.
+The terminal setup selects the `Solaris 9 Modern` Konsole profile, which uses the Solaris indigo palette and a wider terminal with 14 px Lucida Typewriter. The white `Solaris 9 dtterm` profile remains available in Konsole. Dolphin uses the bundled `Solaris CDE File Manager` scheme.
+
+The desktop layout creates the laptop’s top bar with the CDE Applications icon, quick launchers, a text task list, and the system tray. The setup retains custom workspace names and extra workspaces. The dock gets a crimson frame when it has focus or when the current workspace has no visible application windows. Plasma's default Meta+Alt+P shortcut cycles focus through the panels.
 
 ## Performance Meter
 
-Click `cpu disk` on the Front Panel to open Plasma System Monitor and activate the bars. Once enabled, the meter stays active across sessions. It samples CPU use and completed physical-drive transfers every two seconds. The bars switch from blue to red above 50% CPU and 20 disk operations per second. The disk bar has a 40 operations/s scale, and the tooltip shows the full measured rate.
+The CPU and disk bars start when the Front Panel loads. Click `cpu disk` to open Plasma System Monitor. The meter samples CPU use and completed physical-drive transfers every two seconds. The bars switch from blue to red above 50% CPU and 20 disk operations per second. The disk bar has a 40 operations/s scale, and the tooltip shows the full measured rate.
 
 ## Hyfetch
 
@@ -38,7 +40,7 @@ hyfetch --config-file=/usr/share/solaris-cde/hyfetch/transgender.json
 
 ## App themes
 
-Vivaldi, Spotify, and Spicetify are optional. Their themes are included even if the apps are absent. For automatic activation, quit Vivaldi and Spotify before running `solaris-cde-apply --apps-only`. The Vivaldi settings apply to its last-used profile under the standard Linux config path. The importable `Solaris-CDE-Vivaldi.zip` and CSS are in `/usr/share/solaris-cde/vivaldi`.
+Vivaldi, Spotify, and Spicetify are optional. The desktop layout, sign-in check, and Front Panel browser launcher apply the Vivaldi theme as a default the first time they find the browser closed. To reapply it manually, quit Vivaldi and run `solaris-cde-apply --vivaldi-only`. To apply both app themes, quit Vivaldi and Spotify and run `solaris-cde-apply --apps-only`. The Vivaldi settings apply to its last-used profile under the standard Linux config path. The importable `Solaris-CDE-Vivaldi.zip` and CSS are in `/usr/share/solaris-cde/vivaldi`.
 
 Both app themes use the bundled Solaris CDE Pixel fonts, traced from the same 14 px X.Org bitmap glyphs used in the Front Panel. Vivaldi applies the font to its interface and Start Page. Spicetify also uses the matching fixed-width face for playback times.
 
@@ -50,7 +52,7 @@ The first application of each component saves existing files under `${XDG_STATE_
 
 ## Editing the dotfiles
 
-The package installs the contents of `payload/usr`. Edit the theme and configuration files there, then build again with `makepkg -f`.
+The package installs the contents of `payload`. Edit the theme and configuration files there, then build again with `makepkg -f`.
 
 To rebuild the pixel fonts, run `python tools/build-pixel-fonts.py` with Pillow, FontTools, Fontconfig, and the X.Org 75 dpi fonts installed.
 

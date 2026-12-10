@@ -1,9 +1,11 @@
 """Apply the desktop presets and the app themes using their native config formats."""
 
 import argparse
+import fcntl
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import stat
 import subprocess
@@ -14,6 +16,8 @@ HOME = Path.home()
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", HOME / ".config"))
 STATE = Path(os.environ.get("XDG_STATE_HOME", HOME / ".local/state")) / "solaris-cde"
 KWIN = ("org.kde.KWin", "/VirtualDesktopManager", "org.kde.KWin.VirtualDesktopManager")
+GTK_CONFIG = ("org.kde.GtkConfig", "/GtkConfig")
+GTK_DIRS = ("gtk-3.0", "gtk-4.0")
 
 
 def command(*args):
@@ -21,18 +25,25 @@ def command(*args):
 
 
 def workspaces():
-    data = json.loads(command("busctl", "--user", "--json=short", "get-property", *KWIN, "desktops"))
-    desktops = sorted(data["data"])
-    names = ("One", "Two", "Three", "Four")
-    for position, name in enumerate(names):
-        if position >= len(desktops):
-            command("busctl", "--user", "call", *KWIN, "createDesktop", "us", str(position), name)
-            continue
-        _, desktop_id, current_name = desktops[position]
-        if current_name in (f"Desktop {position + 1}", f"Workspace {position + 1}", ""):
-            command("busctl", "--user", "call", *KWIN, "setDesktopName", "ss", desktop_id, name)
-    if len(desktops) <= len(names):
-        command("busctl", "--user", "set-property", *KWIN, "rows", "u", "2")
+    STATE.mkdir(parents=True, exist_ok=True)
+    with (STATE / "workspaces.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        data = json.loads(command("busctl", "--user", "--json=short", "get-property", *KWIN, "desktops"))
+        desktops = sorted(data["data"])
+        names = ("One", "Two", "Three", "Four")
+        for position, name in enumerate(names):
+            if position >= len(desktops):
+                command("busctl", "--user", "call", *KWIN, "createDesktop", "us", str(position), name)
+                continue
+            _, desktop_id, current_name = desktops[position]
+            if current_name == name:
+                continue
+            index = position + 1
+            configured_name = command("kreadconfig6", "--file", "kwinrc", "--group", "Desktops", "--key", f"Name_{index}").strip()
+            if not configured_name or current_name in (f"Desktop {index}", f"Workspace {index}", ""):
+                command("busctl", "--user", "call", *KWIN, "setDesktopName", "ss", desktop_id, name)
+        if len(desktops) <= len(names):
+            command("busctl", "--user", "set-property", *KWIN, "rows", "u", "2")
 
 
 def backup_file(path, backup):
@@ -71,12 +82,12 @@ def running(process_name):
     ).returncode == 0
 
 
-def gtk_decorations():
+def gtk_decorations(use_breeze_colors=False):
     begin = "/* Solaris CDE window decorations */"
     end = "/* End Solaris CDE window decorations */"
     css = (ASSETS / "gtk" / "window-decorations.css").read_text(encoding="utf-8").rstrip()
     block = f"{begin}\n{css}\n{end}\n"
-    for directory in ("gtk-3.0", "gtk-4.0"):
+    for directory in GTK_DIRS:
         path = CONFIG / directory / "gtk.css"
         original = path.read_text(encoding="utf-8") if path.is_file() else ""
         before, marker, rest = original.partition(begin)
@@ -85,9 +96,29 @@ def gtk_decorations():
         else:
             separator = "\n" if original.endswith("\n") else "\n\n"
             updated = original + separator + block if original else block
+        if use_breeze_colors and not updated.startswith("@import 'colors.css';\n"):
+            # GTK only reads imports that appear before style rules.
+            updated = re.sub(r"(?m)^[ \t]*@import ['\"]colors\.css['\"];[^\S\n]*\n?", "", updated)
+            updated = "@import 'colors.css';\n" + updated
         if updated != original:
             backup_file(path, STATE / "original-desktop-apps" / directory / path.name)
             write_text(path.resolve(), updated)
+
+
+def gtk_appearance():
+    # Breeze GTK uses the colors supplied by Plasma's selected color scheme.
+    if subprocess.run(["busctl", "--user", "status", GTK_CONFIG[0]], capture_output=True).returncode:
+        subprocess.run(["qdbus6", "org.kde.kded6", "/kded", "org.kde.kded6.loadModule", "gtkconfig"], capture_output=True)
+    theme = subprocess.run(["qdbus6", *GTK_CONFIG, "org.kde.GtkConfig.gtkTheme"], capture_output=True, text=True)
+    files = [Path(directory) / "settings.ini" for directory in GTK_DIRS]
+    if theme.returncode == 0 and any(
+        command("kreadconfig6", "--file", str(CONFIG / file), "--group", "Settings", "--key", "gtk-theme-name").strip() != "Breeze"
+        for file in files
+    ):
+        for file in files:
+            backup_file(CONFIG / file, STATE / "original-desktop-apps" / file)
+        command("qdbus6", *GTK_CONFIG, "org.kde.GtkConfig.setGtkTheme", "Breeze")
+    gtk_decorations(use_breeze_colors=theme.returncode == 0)
 
 
 def gtk_close_button():
@@ -110,7 +141,7 @@ def gtk_close_button():
             if command("gsettings", "writable", *settings[2:]).strip() == "true":
                 command("gsettings", "set", *settings[2:], current + ",close")
 
-    for directory in ("gtk-3.0", "gtk-4.0"):
+    for directory in GTK_DIRS:
         path = CONFIG / directory / "settings.ini"
         args = ("--file", str(path), "--group", "Settings", "--key", "gtk-decoration-layout")
         current = command("kreadconfig6", *args).strip()
@@ -129,23 +160,35 @@ def desktop_apps():
     for file, group, key, value in settings:
         backup_file(CONFIG / file, STATE / "original-desktop-apps" / file)
         command("kwriteconfig6", "--file", file, "--group", group, "--key", key, value)
-    gtk_decorations()
-    command("systemctl", "--user", "daemon-reload")
-    command("systemctl", "--user", "enable", "--now", "solaris-cde-gtk-buttons.path", "solaris-cde-gtk-buttons.service")
+    gtk_appearance()
+    vivaldi_defaults()
 
 
-def vivaldi():
+def vivaldi(defaults_only=False):
     if not any(shutil.which(name) for name in ("vivaldi", "vivaldi-stable")):
-        print("Vivaldi theme installed. Vivaldi is optional.")
+        if not defaults_only:
+            print("Vivaldi theme installed. Vivaldi is optional.")
         return
-    if running("vivaldi-bin") or running("vivaldi"):
-        raise RuntimeError("Quit Vivaldi before applying its theme.")
+    STATE.mkdir(parents=True, exist_ok=True)
+    with (STATE / "vivaldi.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if running("vivaldi-bin") or running("vivaldi") or running("vivaldi-stable"):
+            if defaults_only:
+                return
+            raise RuntimeError("Quit Vivaldi before applying its theme.")
+        vivaldi_profile(defaults_only)
+
+
+def vivaldi_profile(defaults_only):
     root = CONFIG / "vivaldi"
     local_state_path = root / "Local State"
     local_state = read_json(local_state_path)
     name = local_state.get("profile", {}).get("last_used") or "Default"
     if Path(name).name != name or name in (".", ".."):
         raise RuntimeError(f"Vivaldi reported an invalid profile name: {name!r}")
+    applied = STATE / "vivaldi-defaults" / name
+    if defaults_only and applied.is_file():
+        return
     profile_path = root / name / "Preferences"
     preferences = read_json(profile_path)
     vivaldi_assets = ASSETS / "vivaldi"
@@ -170,7 +213,15 @@ def vivaldi():
     backup_file(profile_path, backups / name / "Preferences")
     write_json(local_state_path, local_state)
     write_json(profile_path, preferences)
+    write_text(applied, "Solaris CDE\n")
     print("Vivaldi theme applied.")
+
+
+def vivaldi_defaults():
+    try:
+        vivaldi(defaults_only=True)
+    except (RuntimeError, OSError, ValueError, subprocess.CalledProcessError) as exc:
+        print(f"Vivaldi defaults: {getattr(exc, 'stderr', None) or exc}", file=os.sys.stderr)
 
 
 def spicetify():
@@ -201,18 +252,32 @@ def spicetify():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("component", choices=("workspace", "desktop-apps", "gtk-buttons", "apps"))
+    parser.add_argument("component", choices=("workspace", "desktop-apps", "panel-defaults", "app-appearance", "gtk-buttons",
+                                              "vivaldi", "vivaldi-defaults", "apps"))
     args = parser.parse_args()
     if args.component != "apps":
         try:
             if args.component == "workspace":
                 workspaces()
+            elif args.component == "panel-defaults":
+                workspaces()
+                gtk_appearance()
+                vivaldi_defaults()
+            elif args.component == "app-appearance":
+                theme = command("kreadconfig6", "--file", "kdeglobals", "--group", "KDE", "--key", "LookAndFeelPackage")
+                if theme.strip() == "org.novesce.solariscde.desktop":
+                    gtk_appearance()
+                    vivaldi_defaults()
+            elif args.component == "vivaldi":
+                vivaldi()
+            elif args.component == "vivaldi-defaults":
+                vivaldi_defaults()
             elif args.component == "gtk-buttons":
                 gtk_close_button()
             else:
                 desktop_apps()
-        except subprocess.CalledProcessError as exc:
-            raise SystemExit(exc.stderr.strip() or str(exc)) from exc
+        except (RuntimeError, OSError, ValueError, subprocess.CalledProcessError) as exc:
+            raise SystemExit(getattr(exc, "stderr", None) or str(exc)) from exc
         return 0
 
     failures = 0

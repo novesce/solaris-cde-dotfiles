@@ -2,12 +2,37 @@
 // The Global Theme picker clears the layout before running this script.
 const widgetId = "local.solaris.frontpanel.clock";
 const wallpaper = "file:///usr/share/wallpapers/SolarisCDE/contents/images/Patchouli.jpg";
-if (panels().length === 0) {
-    loadTemplate("org.kde.plasma.desktop.defaultPanel");
-}
+const launcherIcon = "/usr/share/plasma/plasmoids/" + widgetId + "/contents/images/applications.png";
+const taskManagers = ["org.kde.plasma.taskmanager", "org.kde.plasma.icontasks"];
 const existing = panels();
-const stock = existing.find(panel => panel.location === "bottom" &&
-    panel.widgets().some(widget => ["org.kde.plasma.icontasks", "org.kde.plasma.taskmanager"].includes(widget.type)));
+let stock = existing.find(panel => panel.location === "top" &&
+    panel.widgets().some(widget => taskManagers.includes(widget.type))) ||
+    existing.find(panel => panel.location === "bottom" &&
+        panel.widgets().some(widget => taskManagers.includes(widget.type)));
+
+if (existing.length === 0) {
+    stock = new Panel;
+    const launcher = stock.addWidget("org.kde.plasma.kicker");
+    launcher.globalShortcut = "Alt+F1";
+
+    const quickLaunch = stock.addWidget("org.kde.plasma.quicklaunch");
+    quickLaunch.currentConfigGroup = ["General"];
+    quickLaunch.writeConfig("launcherUrls", [
+        "file:///usr/share/applications/solaris-cde-browser.desktop",
+        "file:///usr/share/applications/org.kde.dolphin.desktop",
+        "file:///usr/share/applications/org.kde.konsole.desktop"
+    ]);
+    quickLaunch.writeConfig("maxSectionCount", 1);
+
+    const tasks = stock.addWidget("org.kde.plasma.taskmanager");
+    tasks.currentConfigGroup = ["General"];
+    tasks.writeConfig("launchers", "");
+    tasks.writeConfig("forceStripes", true);
+    tasks.writeConfig("maxStripes", 2);
+    tasks.writeConfig("onlyGroupWhenFull", false);
+    stock.addWidget("org.kde.plasma.systemtray");
+}
+
 let front = existing.find(panel => panel.widgets(widgetId).length > 0);
 if (!front) {
     front = new Panel;
@@ -37,8 +62,18 @@ if (stock && stock.id !== front.id) {
     stock.floating = false;
     stock.floatingApplets = false;
     stock.lengthMode = "fill";
-    stock.opacity = "opaque";
+    stock.opacity = "translucent";
     stock.hiding = "autohide";
+
+    for (const launcher of stock.widgets("org.kde.plasma.kicker")) {
+        launcher.currentConfigGroup = ["General"];
+        launcher.writeConfig("useCustomButtonImage", true);
+        launcher.writeConfig("customButtonImage", launcherIcon);
+    }
+    for (const launcher of stock.widgets("org.kde.plasma.kickoff")) {
+        launcher.currentConfigGroup = ["General"];
+        launcher.writeConfig("icon", launcherIcon);
+    }
 }
 
 for (const desktop of desktops()) {

@@ -1,7 +1,8 @@
 post_install() {
-    printf '%s\n' 'Run solaris-cde-apply --with-login as your user from a Plasma terminal.'
+    printf '%s\n' 'Select Solaris CDE in Plasma Global Theme and apply Desktop layout and the title-bar layout.' \
+        'Run solaris-cde-apply --with-login from a Plasma terminal to configure the login screen as well.'
 }
 
 post_upgrade() {
-    printf '%s\n' 'Log out and back in to load the updated Solaris CDE assets.'
+    printf '%s\n' 'Reapply the Solaris CDE Desktop layout and title-bar layout in Plasma Global Theme to pick up the new defaults.'
 }
