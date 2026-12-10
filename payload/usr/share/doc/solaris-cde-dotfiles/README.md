@@ -20,6 +20,10 @@ The terminal setup selects the `Solaris 9 Modern` Konsole profile, which uses th
 
 The dock sits at the bottom and the taskbar auto-hides at the top. The terminal setup retains custom workspace names and names stock workspaces One through Four. The dock gets a crimson frame when it has focus or when the current workspace has no visible application windows. Plasma's default Meta+Alt+P shortcut cycles focus through the panels.
 
+## Performance Meter
+
+Click `cpu disk` on the Front Panel to open Plasma System Monitor and activate the bars. Once enabled, the meter stays active across sessions. It samples CPU use and completed physical-drive transfers every two seconds. The bars switch from blue to red above 50% CPU and 20 disk operations per second. The disk bar has a 40 operations/s scale, and the tooltip shows the full measured rate.
+
 ## Hyfetch
 
 The optional trans preset uses truecolor stripes and a compact Fastfetch layout sized for the modern terminal profile. With Hyfetch and Fastfetch installed, run this in Konsole.

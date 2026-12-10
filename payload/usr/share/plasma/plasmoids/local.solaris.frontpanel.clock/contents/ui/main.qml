@@ -17,6 +17,8 @@ PlasmoidItem {
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     preferredRepresentation: fullRepresentation
     property bool minimized: false
+    readonly property var panelConfig: Plasmoid.configuration
+    readonly property bool performanceEnabled: panelConfig.performanceEnabled ?? false
     Layout.minimumWidth: minimized ? 72 : 670
     Layout.preferredWidth: minimized ? 72 : 954
     Layout.maximumWidth: minimized ? 72 : 954
@@ -127,6 +129,9 @@ PlasmoidItem {
             calendar.visible = true;
         } else if (action === "menu") {
             root.call("org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell", "activateLauncherMenu", "", []);
+        } else if (action === "plasma-systemmonitor") {
+            panelConfig.performanceEnabled = true;
+            commands.connectSource("kstart -- plasma-systemmonitor");
         } else if (action === "printer") {
             commands.connectSource("kstart -- kdialog --msgbox 'This computer has no print manager installed.'");
         } else if (action === "help") {
@@ -218,16 +223,27 @@ PlasmoidItem {
                     dark: true
                 }
                 Image {
+                    id: meterLabels
                     visible: tile.control.icon === "performance"
                     anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 6 }
                     source: "../images/meter-labels.png"
                     smooth: false
                 }
+                Loader {
+                    id: performanceMeter
+                    readonly property PerformanceMeter meter: item as PerformanceMeter
+                    active: tile.control.icon === "performance" && root.performanceEnabled && !root.minimized
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.horizontalCenterOffset: -3
+                    anchors.bottom: meterLabels.top
+                    anchors.bottomMargin: 1
+                    source: "PerformanceMeter.qml"
+                }
             }
             Controls.ToolTip.visible: hovered
             Controls.ToolTip.text: tile.control.icon === "clock"
                 ? Qt.formatTime(root.now, Qt.locale().timeFormat(Locale.ShortFormat)) + " · Open Browser"
-                : text
+                : performanceMeter.meter?.readout ?? text
             onClicked: root.openUtility(tile.control.action, tile)
         }
     }
