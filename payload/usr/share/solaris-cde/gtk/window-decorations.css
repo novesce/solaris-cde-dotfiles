@@ -1,0 +1,150 @@
+/* Title bars use the Solaris CDE Aurorae frame colors. */
+@define-color solaris_title_active #b24d7a;
+@define-color solaris_title_active_light #deadc6;
+@define-color solaris_title_active_dark #59243e;
+@define-color solaris_title_inactive #aeb2c3;
+@define-color solaris_title_inactive_light #dedee7;
+@define-color solaris_title_inactive_dark #5a636b;
+@define-color solaris_title_inactive_text #32353d;
+
+window.csd:not(.maximized):not(.fullscreen),
+window.csd decoration {
+  border-radius: 0;
+}
+
+window.csd headerbar,
+window.csd .titlebar {
+  min-height: 26px;
+  padding: 0 4px;
+  border-radius: 0;
+  border: 1px solid;
+  border-color: @solaris_title_active_light @solaris_title_active_dark
+                @solaris_title_active_dark @solaris_title_active_light;
+  background-color: @solaris_title_active;
+  background-image: none;
+  box-shadow: inset 0 0 0 1px @solaris_title_active_dark;
+  color: #fff;
+}
+
+window.csd headerbar:backdrop,
+window.csd .titlebar:backdrop {
+  border-color: @solaris_title_inactive_light @solaris_title_inactive_dark
+                @solaris_title_inactive_dark @solaris_title_inactive_light;
+  background-color: @solaris_title_inactive;
+  box-shadow: inset 0 0 0 1px @solaris_title_inactive_dark;
+  color: @solaris_title_inactive_text;
+}
+
+window.csd headerbar .title,
+window.csd .titlebar .title {
+  font-family: "B&H Lucida", sans-serif;
+  font-size: 10pt;
+  font-weight: bold;
+}
+
+window.csd headerbar .subtitle {
+  font-size: 8pt;
+}
+
+window.csd button.titlebutton,
+window.csd windowcontrols > button {
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0;
+  margin: 3px 1px;
+  border-radius: 0;
+  border: 1px solid;
+  border-color: @solaris_title_active_light @solaris_title_active_dark
+                @solaris_title_active_dark @solaris_title_active_light;
+  background-color: @solaris_title_active;
+  box-shadow: none;
+  color: #fff;
+}
+
+/* Draw glyphs on the image nodes above the GTK 3 decoration module's artwork. */
+window.csd button.titlebutton.minimize > image,
+window.csd button.titlebutton.maximize > image,
+window.csd button.titlebutton.close > image,
+window.csd windowcontrols > button.minimize > image,
+window.csd windowcontrols > button.maximize > image,
+window.csd windowcontrols > button.close > image {
+  -gtk-icon-transform: scale(0);
+  background-color: inherit;
+  background-repeat: no-repeat;
+  border-radius: 0;
+  color: inherit;
+}
+
+window.csd button.titlebutton.minimize > image,
+window.csd windowcontrols > button.minimize > image {
+  background-image: linear-gradient(to right, currentColor 1px, transparent 1px,
+                                    transparent 9px, rgba(0, 0, 0, 0.55) 9px),
+                    linear-gradient(to bottom, currentColor 1px, transparent 1px,
+                                    transparent 3px, rgba(0, 0, 0, 0.55) 3px);
+  background-position: center 67%;
+  background-size: 10px 4px;
+}
+
+window.csd button.titlebutton.maximize > image,
+window.csd windowcontrols > button.maximize > image {
+  background-image: linear-gradient(to right, currentColor 1px, transparent 1px,
+                                    transparent 9px, rgba(0, 0, 0, 0.55) 9px),
+                    linear-gradient(to bottom, currentColor 1px, transparent 1px,
+                                    transparent 9px, rgba(0, 0, 0, 0.55) 9px);
+  background-position: center;
+  background-size: 10px 10px;
+}
+
+window.csd.maximized button.titlebutton.maximize > image,
+window.csd.maximized windowcontrols > button.maximize > image {
+  background-image: linear-gradient(to right, currentColor 1px, transparent 1px,
+                                    transparent 6px, rgba(0, 0, 0, 0.55) 6px),
+                    linear-gradient(to bottom, currentColor 1px, transparent 1px,
+                                    transparent 6px, rgba(0, 0, 0, 0.55) 6px),
+                    linear-gradient(to right, transparent 6px, rgba(0, 0, 0, 0.55) 6px),
+                    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-position: 35% 65%, 35% 65%, 65% 35%, 65% 35%;
+  background-size: 7px 7px;
+}
+
+window.csd button.titlebutton.close > image,
+window.csd windowcontrols > button.close > image {
+  background-image: linear-gradient(45deg, transparent 44%, currentColor 44%,
+                                    currentColor 56%, transparent 56%),
+                    linear-gradient(135deg, transparent 44%, currentColor 44%,
+                                    currentColor 56%, transparent 56%);
+  background-position: center;
+  background-size: 9px 9px;
+}
+
+window.csd button.titlebutton:backdrop,
+window.csd windowcontrols > button:backdrop {
+  border-color: @solaris_title_inactive_light @solaris_title_inactive_dark
+                @solaris_title_inactive_dark @solaris_title_inactive_light;
+  background-color: @solaris_title_inactive;
+  color: @solaris_title_inactive_text;
+}
+
+window.csd button.titlebutton:hover,
+window.csd windowcontrols > button:hover {
+  background-color: shade(@solaris_title_active, 1.13);
+}
+
+window.csd button.titlebutton:backdrop:hover,
+window.csd windowcontrols > button:backdrop:hover {
+  background-color: shade(@solaris_title_inactive, 1.13);
+}
+
+window.csd button.titlebutton:active,
+window.csd windowcontrols > button:active {
+  border-color: @solaris_title_active_dark @solaris_title_active_light
+                @solaris_title_active_light @solaris_title_active_dark;
+  background-color: shade(@solaris_title_active, 0.90);
+}
+
+window.csd button.titlebutton:backdrop:active,
+window.csd windowcontrols > button:backdrop:active {
+  border-color: @solaris_title_inactive_dark @solaris_title_inactive_light
+                @solaris_title_inactive_light @solaris_title_inactive_dark;
+  background-color: shade(@solaris_title_inactive, 0.90);
+}

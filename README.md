@@ -16,7 +16,7 @@ Open **System Settings → Appearance → Global Theme** and select **Solaris CD
 
 From a Plasma terminal, `solaris-cde-apply --desktop-only` is the alternative that keeps your existing taskbar widgets and sets up the four workspaces and the lock wallpaper. Run `solaris-cde-apply --with-login` to also apply installed app themes and configure the active display manager with sudo.
 
-The terminal setup selects the `Solaris 9 Modern` Konsole profile, which uses the Solaris indigo palette and a wider terminal with 14 px Lucida Typewriter. The white `Solaris 9 dtterm` profile remains available in Konsole. Dolphin uses the bundled `Solaris CDE File Manager` scheme.
+The terminal setup selects the `Solaris 9 Modern` Konsole profile, which uses the Solaris indigo palette and a wider terminal with 14 px Lucida Typewriter. The white `Solaris 9 dtterm` profile remains available in Konsole. Dolphin uses the bundled `Solaris CDE File Manager` scheme. It also applies the CDE title-bar colors, bevels, and Lucida font to GTK 3 and GTK 4. Reopen running GTK apps to see their updated title bars.
 
 The dock sits at the bottom and the taskbar auto-hides at the top. The terminal setup retains custom workspace names and names stock workspaces One through Four. The dock gets a crimson frame when it has focus or when the current workspace has no visible application windows. Plasma's default Meta+Alt+P shortcut cycles focus through the panels.
 

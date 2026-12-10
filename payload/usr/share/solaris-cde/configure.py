@@ -45,18 +45,22 @@ def read_json(path):
     return json.loads(path.read_text()) if path.is_file() else {}
 
 
-def write_json(path, data):
+def write_text(path, contents):
     path.parent.mkdir(parents=True, exist_ok=True)
     mode = stat.S_IMODE(path.stat().st_mode) if path.exists() else 0o600
-    with NamedTemporaryFile("w", dir=path.parent, prefix=".solaris-cde-", delete=False) as tmp:
+    with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, prefix=".solaris-cde-", delete=False) as tmp:
         temp = Path(tmp.name)
         try:
-            json.dump(data, tmp, ensure_ascii=False, separators=(",", ":"))
+            tmp.write(contents)
             tmp.flush()
             os.fchmod(tmp.fileno(), mode)
             os.replace(temp, path)
         finally:
             temp.unlink(missing_ok=True)
+
+
+def write_json(path, data):
+    write_text(path, json.dumps(data, ensure_ascii=False, separators=(",", ":")))
 
 
 def running(process_name):
@@ -65,6 +69,25 @@ def running(process_name):
         stdout=subprocess.DEVNULL,
         check=False,
     ).returncode == 0
+
+
+def gtk_decorations():
+    begin = "/* Solaris CDE window decorations */"
+    end = "/* End Solaris CDE window decorations */"
+    css = (ASSETS / "gtk" / "window-decorations.css").read_text(encoding="utf-8").rstrip()
+    block = f"{begin}\n{css}\n{end}\n"
+    for directory in ("gtk-3.0", "gtk-4.0"):
+        path = CONFIG / directory / "gtk.css"
+        original = path.read_text(encoding="utf-8") if path.is_file() else ""
+        before, marker, rest = original.partition(begin)
+        if marker and end in rest:
+            updated = before + block.rstrip("\n") + rest.partition(end)[2]
+        else:
+            separator = "\n" if original.endswith("\n") else "\n\n"
+            updated = original + separator + block if original else block
+        if updated != original:
+            backup_file(path, STATE / "original-desktop-apps" / directory / path.name)
+            write_text(path.resolve(), updated)
 
 
 def desktop_apps():
@@ -77,6 +100,7 @@ def desktop_apps():
     for file, group, key, value in settings:
         backup_file(CONFIG / file, STATE / "original-desktop-apps" / file)
         command("kwriteconfig6", "--file", file, "--group", group, "--key", key, value)
+    gtk_decorations()
 
 
 def vivaldi():
