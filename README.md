@@ -10,12 +10,13 @@ Clone this repository and build as a regular user with Arch's `base-devel` tools
 git clone https://github.com/novesce/solaris-cde-dotfiles.git
 cd solaris-cde-dotfiles
 makepkg -si
-solaris-cde-apply --with-login
 ```
 
-The last command applies the desktop, lock screen, and installed app themes, then asks for sudo to configure the active display manager. Use `solaris-cde-apply` for the user settings alone or `solaris-cde-apply --desktop-only` to skip the app themes. Log out and back in to refresh open applications and see the greeter changes.
+Open **System Settings → Appearance → Global Theme** and select **Solaris CDE**. The appearance settings apply the Solaris palette, Plasma style, icon theme, Lucida fonts, and window decoration. In **Choose what to apply**, select **Desktop layout** for the Front Panel, Patchouli wallpaper, and auto-hiding top taskbar. Choose the titlebar layout option to apply the CDE button placement. Plasma replaces your current panels and desktop widgets when you select a desktop layout.
 
-On the usual single-panel Plasma layout, the existing taskbar moves to the top and auto-hides. The dock sits at the bottom. Existing custom workspace names are retained. Stock workspaces are named One through Four. The dock gets a crimson frame when it has focus or when the current workspace has no visible application windows. Plasma's default Meta+Alt+P shortcut cycles focus through the panels.
+From a Plasma terminal, `solaris-cde-apply --desktop-only` is the alternative that keeps your existing taskbar widgets and sets up the four workspaces and the lock wallpaper. Run `solaris-cde-apply --with-login` to also apply installed app themes and configure the active display manager with sudo.
+
+The dock sits at the bottom and the taskbar auto-hides at the top. The terminal setup retains custom workspace names and names stock workspaces One through Four. The dock gets a crimson frame when it has focus or when the current workspace has no visible application windows. Plasma's default Meta+Alt+P shortcut cycles focus through the panels.
 
 ## Login screen
 
@@ -29,7 +30,7 @@ Spotify and Spicetify are available separately from the AUR. With a working Spic
 
 ## Settings and backups
 
-The first application of each component saves existing files under `${XDG_STATE_HOME:-$HOME/.local/state}/solaris-cde`. Greeter backups are in `/var/lib/solaris-cde/original-greeter`. The package excludes browser profiles, Spotify account data, and existing user config files. When restoring the desktop files, copy them back while logged out of Plasma so the running shell cannot overwrite them.
+The first application of each component saves existing files under `${XDG_STATE_HOME:-$HOME/.local/state}/solaris-cde`. Greeter backups are in `/var/lib/solaris-cde/original-greeter`. The package excludes browser profiles, Spotify account data, and existing user config files. Restore desktop files while logged out of Plasma. Restore the saved `kdedefaults` directory as well, or remove the generated directory if the backup has none.
 
 ## Editing the dotfiles
 

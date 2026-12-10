@@ -1,0 +1,35 @@
+[Wallpaper]
+Image=SolarisCDE
+
+[kcminputrc][Mouse]
+cursorTheme=breeze_cursors
+
+[kdeglobals][General]
+ColorScheme=SolarisCDEDefault
+font=B&H Lucida,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed=B&H LucidaTypewriter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=B&H Lucida,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=B&H Lucida,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=B&H Lucida,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+[kdeglobals][Icons]
+Theme=commonality
+
+[kdeglobals][KDE]
+widgetStyle=Windows
+
+[kdeglobals][WM]
+activeFont=B&H Lucida,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1
+
+[ksplashrc][KSplash]
+Theme=org.novesce.solariscde.desktop
+
+[kwinrc][WindowSwitcher]
+LayoutName=org.kde.breeze.desktop
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae.v2
+theme=__aurorae__svg__solaris-cde-default
+
+[plasmarc][Theme]
+name=solaris-cde-default

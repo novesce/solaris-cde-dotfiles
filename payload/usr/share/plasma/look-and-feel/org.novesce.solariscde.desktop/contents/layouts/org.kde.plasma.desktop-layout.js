@@ -1,6 +1,10 @@
-// Apply the Front Panel to the screen that already contains the primary taskbar.
+// Keep an existing taskbar when run from the setup command.
+// The Global Theme picker clears the layout before running this script.
 const widgetId = "local.solaris.frontpanel.clock";
 const wallpaper = "file:///usr/share/wallpapers/SolarisCDE/contents/images/Patchouli.jpg";
+if (panels().length === 0) {
+    loadTemplate("org.kde.plasma.desktop.defaultPanel");
+}
 const existing = panels();
 const stock = existing.find(panel => panel.location === "bottom" &&
     panel.widgets().some(widget => ["org.kde.plasma.icontasks", "org.kde.plasma.taskmanager"].includes(widget.type)));

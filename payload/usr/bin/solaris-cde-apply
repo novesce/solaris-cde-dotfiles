@@ -18,6 +18,8 @@ if (( EUID == 0 )); then
 fi
 
 share=/usr/share/solaris-cde
+theme_id=org.novesce.solariscde.desktop
+layouts="/usr/share/plasma/look-and-feel/$theme_id/contents/layouts"
 wallpaper_url=file:///usr/share/wallpapers/SolarisCDE/contents/images/Patchouli.jpg
 config=${XDG_CONFIG_HOME:-"$HOME/.config"}
 state=${XDG_STATE_HOME:-"$HOME/.local/state"}/solaris-cde
@@ -36,44 +38,31 @@ if [[ "$mode" != --apps-only ]]; then
     backup="$state/original-desktop"
     if [[ ! -d "$backup" ]]; then
         snapshot=$(mktemp -d "$state/snapshot.XXXXXX")
-        for file in kdeglobals kwinrc plasmarc plasmashellrc plasma-org.kde.plasma.desktop-appletsrc kscreenlockerrc; do
+        for file in kdeglobals kwinrc plasmarc plasmashellrc plasma-org.kde.plasma.desktop-appletsrc kscreenlockerrc ksplashrc kcminputrc; do
             if [[ -f "$config/$file" ]]; then
                 cp -L -- "$config/$file" "$snapshot/$file"
             fi
         done
+        if [[ -d "$config/kdedefaults" ]]; then
+            cp -a -- "$config/kdedefaults" "$snapshot/"
+        fi
         mv -T -- "$snapshot" "$backup"
     fi
 
-    panel_result=$(qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$(cat "$share/desktop.js")")
+    panel_result=$(qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$(cat "$layouts/org.kde.plasma.desktop-layout.js")")
     if [[ "$panel_result" != *'Solaris CDE Front Panel '* ]]; then
         printf 'Plasma could not apply the panel layout. %s\n' "$panel_result" >&2
         exit 1
     fi
     printf '%s\n' "$panel_result"
 
-    if [[ $(kreadconfig6 --file kdeglobals --group General --key ColorScheme) != SolarisCDEDefault ]]; then
-        plasma-apply-colorscheme SolarisCDEDefault
-    fi
-    if [[ $(kreadconfig6 --file plasmarc --group Theme --key name) != solaris-cde-default ]]; then
-        plasma-apply-desktoptheme solaris-cde-default
-    fi
-
-    font='B&H Lucida,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
-    for key in font menuFont toolBarFont; do
-        kwriteconfig6 --file kdeglobals --group General --key "$key" "$font"
-    done
-    kwriteconfig6 --file kdeglobals --group General --key fixed 'B&H LucidaTypewriter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
-    kwriteconfig6 --file kdeglobals --group General --key smallestReadableFont 'B&H Lucida,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
-    kwriteconfig6 --file kdeglobals --group WM --key activeFont 'B&H Lucida,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1'
-    kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage org.magpie.commsol.desktop
-    kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Windows
-    kwriteconfig6 --file kdeglobals --group Icons --key Theme commonality
+    plasma-apply-lookandfeel --apply "$theme_id"
 
     decoration=org.kde.kdecoration2
-    kwriteconfig6 --file kwinrc --group "$decoration" --key library org.kde.kwin.aurorae.v2
-    kwriteconfig6 --file kwinrc --group "$decoration" --key theme __aurorae__svg__solaris-cde-default
-    kwriteconfig6 --file kwinrc --group "$decoration" --key ButtonsOnLeft M
-    kwriteconfig6 --file kwinrc --group "$decoration" --key ButtonsOnRight IA
+    for key in ButtonsOnLeft ButtonsOnRight; do
+        value=$(kreadconfig6 --file "$layouts/defaults" --group kwinrc --group "$decoration" --key "$key")
+        kwriteconfig6 --file kwinrc --group "$decoration" --key "$key" "$value"
+    done
 
     kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
     kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "$wallpaper_url"

@@ -1,0 +1,26 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "phobian@tutanota.com",
+                "Name": "Mark Whittaker"
+            },
+            {
+                "Name": "novesce"
+            }
+        ],
+        "Category": "Plasma Look And Feel",
+        "Description": "Solaris CDE colors, typography, and Front Panel for KDE Plasma",
+        "EnabledByDefault": true,
+        "Id": "org.novesce.solariscde.desktop",
+        "License": "GPL-2.0-or-later",
+        "Name": "Solaris CDE",
+        "ServiceTypes": [
+            "Plasma/LookAndFeel"
+        ],
+        "Version": "1.1.0",
+        "Website": "https://github.com/novesce/solaris-cde-dotfiles"
+    },
+    "X-Plasma-APIVersion": "2"
+}
