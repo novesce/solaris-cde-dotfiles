@@ -90,6 +90,35 @@ def gtk_decorations():
             write_text(path.resolve(), updated)
 
 
+def gtk_close_button():
+    gtk_css = CONFIG / "gtk-3.0/gtk.css"
+    if not gtk_css.is_file() or "/* Solaris CDE window decorations */" not in gtk_css.read_text(encoding="utf-8"):
+        return
+    read_kwin = ("kreadconfig6", "--file", "kwinrc", "--group", "org.kde.kdecoration2", "--key")
+    if command(*read_kwin, "theme").strip() != "__aurorae__svg__solaris-cde-default":
+        return
+    if command(*read_kwin, "ButtonsOnRight").strip() != "IA" or command(*read_kwin, "ButtonsOnLeft").strip() != "M":
+        return
+
+    # Plasma mirrors KWin's menu-only layout to GTK, which has no equivalent menu.
+    layouts = ("icon:minimize,maximize", ":minimize,maximize")
+    settings = ("gsettings", "get", "org.gnome.desktop.wm.preferences", "button-layout")
+    if shutil.which("gsettings"):
+        result = subprocess.run(settings, check=False, capture_output=True, text=True)
+        current = result.stdout.strip().strip("'")
+        if result.returncode == 0 and current in layouts:
+            if command("gsettings", "writable", *settings[2:]).strip() == "true":
+                command("gsettings", "set", *settings[2:], current + ",close")
+
+    for directory in ("gtk-3.0", "gtk-4.0"):
+        path = CONFIG / directory / "settings.ini"
+        args = ("--file", str(path), "--group", "Settings", "--key", "gtk-decoration-layout")
+        current = command("kreadconfig6", *args).strip()
+        if current in layouts:
+            backup_file(path, STATE / "original-desktop-apps" / directory / path.name)
+            command("kwriteconfig6", *args, current + ",close")
+
+
 def desktop_apps():
     settings = (
         ("konsolerc", "Desktop Entry", "DefaultProfile", "Solaris9Modern.profile"),
@@ -101,6 +130,8 @@ def desktop_apps():
         backup_file(CONFIG / file, STATE / "original-desktop-apps" / file)
         command("kwriteconfig6", "--file", file, "--group", group, "--key", key, value)
     gtk_decorations()
+    command("systemctl", "--user", "daemon-reload")
+    command("systemctl", "--user", "enable", "--now", "solaris-cde-gtk-buttons.path", "solaris-cde-gtk-buttons.service")
 
 
 def vivaldi():
@@ -170,12 +201,14 @@ def spicetify():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("component", choices=("workspace", "desktop-apps", "apps"))
+    parser.add_argument("component", choices=("workspace", "desktop-apps", "gtk-buttons", "apps"))
     args = parser.parse_args()
-    if args.component in ("workspace", "desktop-apps"):
+    if args.component != "apps":
         try:
             if args.component == "workspace":
                 workspaces()
+            elif args.component == "gtk-buttons":
+                gtk_close_button()
             else:
                 desktop_apps()
         except subprocess.CalledProcessError as exc:

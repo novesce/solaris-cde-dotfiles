@@ -16,7 +16,7 @@ Open **System Settings → Appearance → Global Theme** and select **Solaris CD
 
 From a Plasma terminal, `solaris-cde-apply --desktop-only` is the alternative that keeps your existing taskbar widgets and sets up the four workspaces and the lock wallpaper. Run `solaris-cde-apply --with-login` to also apply installed app themes and configure the active display manager with sudo.
 
-The terminal setup selects the `Solaris 9 Modern` Konsole profile, which uses the Solaris indigo palette and a wider terminal with 14 px Lucida Typewriter. The white `Solaris 9 dtterm` profile remains available in Konsole. Dolphin uses the bundled `Solaris CDE File Manager` scheme. It also applies the CDE title-bar colors, bevels, and Lucida font to GTK 3 and GTK 4. Reopen running GTK apps to see their updated title bars.
+The terminal setup selects the `Solaris 9 Modern` Konsole profile, which uses the Solaris indigo palette and a wider terminal with 14 px Lucida Typewriter. The white `Solaris 9 dtterm` profile remains available in Konsole. Dolphin uses the bundled `Solaris CDE File Manager` scheme. The setup also applies the CDE title-bar colors, bevels, and pixel font to GTK 3 and GTK 4. A session unit restores the GTK Close button when Plasma syncs the stock CDE button layout. Reopen running GTK apps to see their updated fonts and title bars.
 
 The dock sits at the bottom and the taskbar auto-hides at the top. The terminal setup retains custom workspace names and names stock workspaces One through Four. The dock gets a crimson frame when it has focus or when the current workspace has no visible application windows. Plasma's default Meta+Alt+P shortcut cycles focus through the panels.
 
@@ -40,6 +40,8 @@ hyfetch --config-file=/usr/share/solaris-cde/hyfetch/transgender.json
 
 Vivaldi, Spotify, and Spicetify are optional. Their themes are included even if the apps are absent. For automatic activation, quit Vivaldi and Spotify before running `solaris-cde-apply --apps-only`. The Vivaldi settings apply to its last-used profile under the standard Linux config path. The importable `Solaris-CDE-Vivaldi.zip` and CSS are in `/usr/share/solaris-cde/vivaldi`.
 
+Both app themes use the bundled Solaris CDE Pixel fonts, traced from the same 14 px X.Org bitmap glyphs used in the Front Panel. Vivaldi applies the font to its interface and Start Page. Spicetify also uses the matching fixed-width face for playback times.
+
 Spotify and Spicetify are available separately from the AUR. With a working Spicetify installation, setup copies the theme into its theme directory and runs its standard apply command. If Spicetify requires a Spotify build it can write to, follow its Linux setup for that build. The package does not change permissions on Spotify. The theme files are also in `/usr/share/solaris-cde/spicetify`.
 
 ## Settings and backups
@@ -50,6 +52,10 @@ The first application of each component saves existing files under `${XDG_STATE_
 
 The package installs the contents of `payload/usr`. Edit the theme and configuration files there, then build again with `makepkg -f`.
 
+To rebuild the pixel fonts, run `python tools/build-pixel-fonts.py` with Pillow, FontTools, Fontconfig, and the X.Org 75 dpi fonts installed.
+
 ## Sources
 
 The Front Panel uses [public CDE artwork and behavior](https://github.com/cdesktopenv/cde), screenshot-derived colors and spacing, and X.Org bitmap fonts. The desktop and window decoration use the installed Commonality Sol theme as their base. Its license and the CDE and font notices are included. The Patchouli image is a personal wallpaper supplied for this setup. The bundle does not grant rights to redistribute that image.
+
+© 1989 Sun Microsystems, Inc. Sun design patents pending in the U.S. and foreign countries. OPEN LOOK is a trademark of AT&T. Used by written permission of the owners. © 1986, 1985 Bigelow & Holmes. Lucida is a registered trademark of Bigelow & Holmes. Permission to use the Lucida trademark is granted only in association with the images and fonts described in the [font notice](payload/usr/share/licenses/solaris-cde-dotfiles/LICENSE.font-bh).

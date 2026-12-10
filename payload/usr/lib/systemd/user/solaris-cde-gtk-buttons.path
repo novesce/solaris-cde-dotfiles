@@ -1,0 +1,10 @@
+[Unit]
+Description=Reapply the Solaris CDE GTK button layout after Plasma syncs its settings
+PartOf=graphical-session.target
+
+[Path]
+PathChanged=%E/gtk-3.0/settings.ini
+PathChanged=%E/gtk-4.0/settings.ini
+
+[Install]
+WantedBy=graphical-session.target

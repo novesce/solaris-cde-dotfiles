@@ -1,0 +1,11 @@
+[Unit]
+Description=Keep the Close button available with Solaris CDE GTK decorations
+After=solaris-cde-gtk-buttons.path
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python /usr/share/solaris-cde/configure.py gtk-buttons
+
+[Install]
+WantedBy=graphical-session.target

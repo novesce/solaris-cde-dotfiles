@@ -19,8 +19,9 @@
     --sol-outline: #29294a;
     --sol-trough: #29294a;
     --sol-focus: #342661;
-    --sol-ui: "B&H Lucida", "Lucida Sans", "DejaVu Sans", sans-serif;
-    --sol-mono: "B&H LucidaTypewriter", "Lucida Console", "DejaVu Sans Mono", monospace;
+    --sol-pixel: "Solaris CDE Pixel";
+    --sol-ui: var(--sol-pixel), "B&H Lucida", "Lucida Sans", "DejaVu Sans", sans-serif;
+    --sol-mono: "Solaris CDE Pixel Mono", "B&H LucidaTypewriter", "Lucida Console", "DejaVu Sans Mono", monospace;
     --sol-raised: inset 1px 1px var(--sol-light), inset -1px -1px var(--sol-shade);
     --sol-sunken: inset 1px 1px var(--sol-shade), inset -1px -1px var(--sol-light);
     --sol-framed: inset 0 0 0 1px var(--sol-outline),
@@ -557,6 +558,12 @@ button:disabled [class*="button-primary__inner"] {
 
 #SpicyLyricsNPVCard :is(.CardHeader, #SpicyLyricsPage) {
     font-family: var(--sol-ui) !important;
+}
+
+/* Override the extension's own font on lyric text, including animated letters. */
+#SpicyLyricsPage .LyricsContent .line:not(.musical-line),
+#SpicyLyricsPage .LyricsContent .line:not(.musical-line) * {
+    font-family: var(--sol-pixel), SpicyLyrics, "Noto Sans Georgian", "VazirmatnRegular", sans-serif !important;
 }
 
 #SpicyLyricsNPVCard button {

@@ -7,6 +7,10 @@
 @define-color solaris_title_inactive_dark #5a636b;
 @define-color solaris_title_inactive_text #32353d;
 
+window.background {
+  font-family: "Solaris CDE Pixel", "B&H Lucida", sans-serif;
+}
+
 window.csd:not(.maximized):not(.fullscreen),
 window.csd decoration {
   border-radius: 0;
@@ -37,13 +41,13 @@ window.csd .titlebar:backdrop {
 
 window.csd headerbar .title,
 window.csd .titlebar .title {
-  font-family: "B&H Lucida", sans-serif;
-  font-size: 10pt;
+  font-family: "Solaris CDE Pixel", "B&H Lucida", sans-serif;
+  font-size: 14px;
   font-weight: bold;
 }
 
 window.csd headerbar .subtitle {
-  font-size: 8pt;
+  font-size: 12px;
 }
 
 window.csd button.titlebutton,

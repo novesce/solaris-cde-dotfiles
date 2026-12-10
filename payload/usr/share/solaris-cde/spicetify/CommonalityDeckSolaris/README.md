@@ -1,6 +1,6 @@
 # Commonality Deck Solaris
 
-A Solaris CDE Default variant of Commonality Deck for the Spotify desktop app. This revision uses the supplied screenshot’s gray-blue frame, white content areas, indigo lyrics, and raspberry selections, with Lucida text and beveled controls.
+A Solaris CDE Default variant of Commonality Deck for the Spotify desktop app. It uses a gray-blue frame, white content areas, indigo lyrics, raspberry selections, and beveled controls. The dotfiles package installs the Solaris CDE Pixel fonts for the interface, Spicy Lyrics text, and playback times.
 
 Copy the `CommonalityDeckSolaris` directory to your Spicetify `Themes` directory and run these commands.
 
