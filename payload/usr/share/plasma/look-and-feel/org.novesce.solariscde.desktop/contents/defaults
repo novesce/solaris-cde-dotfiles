@@ -2,7 +2,7 @@
 Image=SolarisCDE
 
 [kcminputrc][Mouse]
-cursorTheme=breeze_cursors
+cursorTheme=SolarisCDECursors
 
 [kdeglobals][General]
 ColorScheme=SolarisCDEDefault

@@ -44,6 +44,8 @@ Vivaldi, Spotify, and Spicetify are optional. The desktop layout, sign-in check,
 
 Both app themes use the bundled Solaris CDE Pixel fonts, traced from the same 14 px X.Org bitmap glyphs used in the Front Panel. Vivaldi applies the font to its interface and Start Page. Spicetify also uses the matching fixed-width face for playback times.
 
+The **Solaris CDE (Cursors)** theme uses the [X11 cursor font](https://xorg.freedesktop.org/releases/individual/font/) selected by [CDE’s window manager](https://github.com/cdesktopenv/cde/blob/d35c607e3a722201c6cd3213491a9483d40ef13e/cde/programs/dtwm/WmInitWs.c#L1805) and the original Motif hourglass. Select it under System Settings → Colors & Themes → Cursors, or apply the Solaris CDE Global Theme. The original size is 16 px. Breeze supplies pointers for newer actions without a classic equivalent.
+
 Spotify and Spicetify are available separately from the AUR. With a working Spicetify installation, setup copies the theme into its theme directory and runs its standard apply command. If Spicetify requires a Spotify build it can write to, follow its Linux setup for that build. The package does not change permissions on Spotify. The theme files are also in `/usr/share/solaris-cde/spicetify`.
 
 ## Settings and backups

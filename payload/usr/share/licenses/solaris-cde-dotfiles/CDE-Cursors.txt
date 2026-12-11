@@ -1,0 +1,13 @@
+The X11 cursor bitmaps come from X.Org font-cursor-misc 1.0.4.
+https://xorg.freedesktop.org/releases/individual/font/font-cursor-misc-1.0.4.tar.xz
+The upstream cursor font notice reads: These "glyphs" are unencumbered.
+
+The hourglass source and mask bitmaps are from Motif 2.3.8
+(bitmaps/xm_hour16, xm_hour16m, xm_hour32, and xm_hour32m).
+https://deb.debian.org/debian/pool/main/m/motif/motif_2.3.8.orig.tar.gz
+Copyright (c) 1987-2012, The Open Group. All rights reserved.
+The upstream bitmap headers license them under the GNU Lesser General Public
+License, version 2 or any later version. See CDE-LGPL for the license text.
+
+The glyphs and masks were converted to black and white Xcursor images,
+preserving the original pixels and hotspots, with integer-scaled sizes.

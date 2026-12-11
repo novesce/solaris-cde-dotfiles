@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=Solaris CDE (Cursors)
+Comment=Original X11 cursor glyphs and the Motif hourglass used by CDE
+Inherits=breeze_cursors

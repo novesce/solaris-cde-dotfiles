@@ -181,6 +181,22 @@ def konsole_defaults():
 def session_defaults():
     konsole_defaults()
     workspaces()
+    cursor_defaults()
+
+
+def cursor_defaults():
+    args = ("--file", "kcminputrc", "--group", "Mouse", "--key")
+    if command("kreadconfig6", *args, "cursorTheme").strip() != "SolarisCDECursors":
+        return
+    if command("kreadconfig6", *args, "cursorSize").strip():
+        return
+    backup_file(CONFIG / "kcminputrc", STATE / "original-desktop-apps" / "kcminputrc")
+    command("kwriteconfig6", "--notify", *args, "cursorSize", "16")
+    # KWin and Plasma's Qt integration reload their Wayland cursors on CursorChanged.
+    command("busctl", "--user", "emit", "/KGlobalSettings", "org.kde.KGlobalSettings", "notifyChange", "ii", "5", "0")
+    setup_xwayland = Path("/usr/lib/plasma-setup-xwayland")
+    if os.environ.get("DISPLAY") and setup_xwayland.is_file():
+        subprocess.run([setup_xwayland], check=False)
 
 
 def desktop_apps():
