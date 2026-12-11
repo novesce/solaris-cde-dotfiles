@@ -44,6 +44,16 @@ Vivaldi, Spotify, and Spicetify are optional. The desktop layout, sign-in check,
 
 Both app themes use the bundled Solaris CDE Pixel fonts, traced from the same 14 px X.Org bitmap glyphs used in the Front Panel. Vivaldi applies the font to its interface and Start Page. Spicetify also uses the matching fixed-width face for playback times.
 
+KDE, Konsole, GTK, Vivaldi’s interface, Spotify, and Spicy Lyrics use the Solaris fonts for Latin. The bundled Solaris CDE Pixel International faces trace the non-Latin glyphs from [Google Sans 14.000](https://fonts.google.com/specimen/Google+Sans) on a 16-pixel grid and preserve their OpenType shaping. This includes looped Thai, Arabic, Hebrew, Greek, Cyrillic, and Indic scripts. Japanese uses [DotGothic16 1.101](https://github.com/fontworks-fonts/DotGothic16/tree/Version1.101) and Korean uses Noto Sans CJK KR.
+
+Reopen apps after installing. To refresh the copied Spotify theme or apply the Vivaldi theme, close both apps and run `solaris-cde-apply --apps-only`.
+
+Simplified and Traditional Chinese use pixel glyphs from [Fusion Pixel 12px](https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.11.10), with regional faces for Mainland China, Taiwan, and Hong Kong. Rebuild these faces with `python tools/build-chinese-pixel-fonts.py /path/to/fusion-pixel-font-12px-monospaced-otf-v2026.11.10.zip`.
+
+Vivaldi applies the pixel fonts to its tabs and address bar. Theme setup also configures the browser’s generic webpage fonts. Sites that specify their own fonts can still use those fonts. Webpage font settings take effect on the next launch after applying the theme.
+
+The **Solaris CDE** sound theme uses clips from the open CDE Help Demo and a recreated X bell. Plasma’s Sound Theme settings can preview and select it. Run `solaris-cde-apply --sound-only` to select it directly.
+
 The **Solaris CDE (Cursors)** theme uses the [X11 cursor font](https://xorg.freedesktop.org/releases/individual/font/) selected by [CDE’s window manager](https://github.com/cdesktopenv/cde/blob/d35c607e3a722201c6cd3213491a9483d40ef13e/cde/programs/dtwm/WmInitWs.c#L1805) and the original Motif hourglass. Select it under System Settings → Colors & Themes → Cursors, or apply the Solaris CDE Global Theme. The original size is 16 px. Breeze supplies pointers for newer actions without a classic equivalent.
 
 Spotify and Spicetify are available separately from the AUR. With a working Spicetify installation, setup copies the theme into its theme directory and runs its standard apply command. If Spicetify requires a Spotify build it can write to, follow its Linux setup for that build. The package does not change permissions on Spotify. The theme files are also in `/usr/share/solaris-cde/spicetify`.
@@ -57,6 +67,8 @@ The first application of each component saves existing files under `${XDG_STATE_
 The package installs the contents of `payload`. Edit the theme and configuration files there, then build again with `makepkg -f`.
 
 To rebuild the pixel fonts, run `python tools/build-pixel-fonts.py` with Pillow, FontTools, Fontconfig, and the X.Org 75 dpi fonts installed.
+
+To rebuild the international faces, pass `--google-sans /path/to/GoogleSans-VariableFont_GRAD,opsz,wght.ttf` with the version 14.000 regular variable font from Google Fonts.
 
 ## Sources
 

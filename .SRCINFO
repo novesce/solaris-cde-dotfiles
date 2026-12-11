@@ -1,12 +1,14 @@
 pkgbase = solaris-cde-dotfiles
 	pkgdesc = Solaris CDE appearance, Front Panel and app themes for Plasma 6
-	pkgver = 1.4.1
-	pkgrel = 2
+	pkgver = 1.4.2
+	pkgrel = 5
 	url = https://github.com/novesce/solaris-cde-dotfiles
 	install = solaris-cde-dotfiles.install
 	arch = any
 	license = GPL-2.0-or-later
 	license = LGPL-2.1-or-later
+	license = OFL-1.1
+	license = CC-BY-SA-3.0
 	license = custom:font-notices
 	license = custom:wallpaper
 	depends = plasma-desktop>=6.8
@@ -29,6 +31,8 @@ pkgbase = solaris-cde-dotfiles
 	depends = xorg-fonts-75dpi
 	depends = xorg-fonts-100dpi
 	depends = xorg-fonts-misc
+	depends = noto-fonts
+	depends = noto-fonts-cjk
 	optdepends = plasma-login-manager: greeter palette and wallpaper support
 	optdepends = sddm: alternate greeter with Breeze wallpaper support
 	optdepends = sudo: apply greeter settings from the desktop setup

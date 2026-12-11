@@ -20,8 +20,11 @@
     --sol-trough: #29294a;
     --sol-focus: #342661;
     --sol-pixel: "Solaris CDE Pixel";
-    --sol-ui: var(--sol-pixel), "B&H Lucida", "Lucida Sans", "DejaVu Sans", sans-serif;
-    --sol-mono: "Solaris CDE Pixel Mono", "B&H LucidaTypewriter", "Lucida Console", "DejaVu Sans Mono", monospace;
+    --sol-international: "Solaris CDE Pixel International";
+    --sol-cjk: "DotGothic16", "Solaris CDE Chinese Simplified", "Noto Sans CJK JP";
+    --sol-thai: "Noto Sans Thai Looped";
+    --sol-ui: var(--sol-pixel), var(--sol-international), "B&H Lucida", "Lucida Sans", "DejaVu Sans";
+    --sol-mono: "Solaris CDE Pixel Mono", var(--sol-international), "B&H LucidaTypewriter", "Lucida Console", "DejaVu Sans Mono";
     --sol-raised: inset 1px 1px var(--sol-light), inset -1px -1px var(--sol-shade);
     --sol-sunken: inset 1px 1px var(--sol-shade), inset -1px -1px var(--sol-light);
     --sol-framed: inset 0 0 0 1px var(--sol-outline),
@@ -30,6 +33,13 @@
     --sol-title-frame: inset 1px 1px #deadc6, inset -1px -1px #522139;
     --sol-grain: repeating-conic-gradient(#fff1 0% 25%, transparent 0% 50%) 0 0 / 4px 4px;
 }
+
+:lang(zh) { --sol-cjk: "Solaris CDE Chinese Simplified", "Noto Sans CJK SC"; }
+:lang(zh-Hant) { --sol-cjk: "Solaris CDE Chinese Traditional", "Noto Sans CJK TC"; }
+:lang(zh-TW) { --sol-cjk: "Solaris CDE Chinese Taiwan", "Noto Sans CJK TC"; }
+:is(:lang(zh-HK), :lang(zh-MO)) { --sol-cjk: "Solaris CDE Chinese Hong Kong", "Noto Sans CJK HK"; }
+:lang(ko) { --sol-cjk: "Noto Sans CJK KR"; }
+:lang(ja) { --sol-cjk: "DotGothic16", "Noto Sans CJK JP"; }
 
 /* Spotify's component tokens are redeclared by its internal color sets. */
 body,
@@ -69,7 +79,7 @@ html :is(.encore-base-set, .encore-app-frame-set, .encore-bright-accent-set,
 body,
 #main :is([class*="encore-text-"], button, input, textarea, select),
 :where([role="menu"], [role="dialog"]) :is(button, input, [class*="encore-text-"]) {
-    font-family: var(--sol-ui) !important;
+    font-family: var(--sol-ui), var(--sol-cjk), var(--sol-thai), sans-serif !important;
 }
 
 #main :focus-visible:not([tabindex="-1"]),
@@ -451,7 +461,7 @@ button:disabled [class*="button-primary__inner"] {
 
 [data-testid="playback-position"],
 [data-testid="playback-duration"] {
-    font-family: var(--sol-mono) !important;
+    font-family: var(--sol-mono), var(--sol-cjk), var(--sol-thai), monospace !important;
     font-variant-numeric: tabular-nums;
     color: #e8e6fc;
     background: var(--sol-trough);
@@ -557,13 +567,13 @@ button:disabled [class*="button-primary__inner"] {
 }
 
 #SpicyLyricsNPVCard :is(.CardHeader, #SpicyLyricsPage) {
-    font-family: var(--sol-ui) !important;
+    font-family: var(--sol-ui), var(--sol-cjk), var(--sol-thai), sans-serif !important;
 }
 
 /* Override the extension's own font on lyric text, including animated letters. */
 #SpicyLyricsPage .LyricsContent .line:not(.musical-line),
 #SpicyLyricsPage .LyricsContent .line:not(.musical-line) * {
-    font-family: var(--sol-pixel), SpicyLyrics, "Noto Sans Georgian", "VazirmatnRegular", sans-serif !important;
+    font-family: var(--sol-pixel), var(--sol-international), var(--sol-cjk), var(--sol-thai), SpicyLyrics, "Noto Sans Georgian", "VazirmatnRegular", sans-serif !important;
 }
 
 #SpicyLyricsNPVCard button {

@@ -1,0 +1,11 @@
+The Open Group
+Common Desktop Environment Help Demo, chord.snd and clunk.snd
+https://github.com/cdesktopenv/cde/tree/d35c607e3a722201c6cd3213491a9483d40ef13e/cde/programs/dthelp/dthelpdemo/help/sound
+
+The CDE media license is Creative Commons Attribution-ShareAlike 3.0 Unported.
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Changes for this package include wrapping the headerless samples in mono WAV
+at 11025 Hz, attenuating and fading them, and taking a short excerpt of clunk.
+The sound theme uses these clips for Plasma events. The synthesized bell is
+based on the X server bell used by CDE Style Manager, not a recording.

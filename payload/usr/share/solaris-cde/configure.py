@@ -19,6 +19,7 @@ STATE = Path(os.environ.get("XDG_STATE_HOME", HOME / ".local/state")) / "solaris
 KWIN = ("org.kde.KWin", "/VirtualDesktopManager", "org.kde.KWin.VirtualDesktopManager")
 GTK_CONFIG = ("org.kde.GtkConfig", "/GtkConfig")
 GTK_DIRS = ("gtk-3.0", "gtk-4.0")
+SOUND_THEME = "solaris-cde"
 
 
 def command(*args):
@@ -199,8 +200,18 @@ def cursor_defaults():
         subprocess.run([setup_xwayland], check=False)
 
 
+def sound_theme(defaults_only=False):
+    args = ("--file", "kdeglobals", "--group", "Sounds", "--key", "Theme")
+    current = command("kreadconfig6", *args).strip()
+    if current == SOUND_THEME or (defaults_only and current):
+        return
+    backup_file(CONFIG / "kdeglobals", STATE / "original-desktop-apps" / "kdeglobals")
+    command("kwriteconfig6", "--notify", *args, SOUND_THEME)
+
+
 def desktop_apps():
     session_defaults()
+    sound_theme()
     file = "dolphinrc"
     backup_file(CONFIG / file, STATE / "original-desktop-apps" / file)
     command("kwriteconfig6", "--file", file, "--group", "UiSettings", "--key", "ColorScheme", "SolarisCDEFileManager")
@@ -231,8 +242,6 @@ def vivaldi_profile(defaults_only):
     if Path(name).name != name or name in (".", ".."):
         raise RuntimeError(f"Vivaldi reported an invalid profile name: {name!r}")
     applied = STATE / "vivaldi-defaults" / name
-    if defaults_only and applied.is_file():
-        return
     profile_path = root / name / "Preferences"
     preferences = read_json(profile_path)
     vivaldi_assets = ASSETS / "vivaldi"
@@ -240,12 +249,19 @@ def vivaldi_profile(defaults_only):
 
     settings = preferences.setdefault("vivaldi", {})
     themes = settings.setdefault("themes", {})
+    if defaults_only and applied.is_file():
+        if themes.get("current") == theme["id"] and vivaldi_web_fonts(preferences, defaults_only=True):
+            backup_file(profile_path, STATE / "original-vivaldi" / name / "Preferences")
+            write_json(profile_path, preferences)
+        return
+
     themes["user"] = [entry for entry in themes.get("user", []) if entry.get("id") != theme["id"]]
     themes["user"].append(theme)
     themes["current"] = theme["id"]
     settings.setdefault("theme", {}).setdefault("schedule", {})["enabled"] = 0
     settings.setdefault("appearance", {})["css_ui_mods_directory"] = str(vivaldi_assets / "css")
     settings.setdefault("windows", {})["use_native_decoration"] = True
+    vivaldi_web_fonts(preferences, defaults_only)
 
     browser = local_state.setdefault("browser", {})
     flags = browser.setdefault("enabled_labs_experiments", [])
@@ -259,6 +275,26 @@ def vivaldi_profile(defaults_only):
     write_json(profile_path, preferences)
     write_text(applied, "Solaris CDE\n")
     print("Vivaldi theme applied.")
+
+
+def vivaldi_web_fonts(preferences, defaults_only):
+    international = "Solaris CDE Pixel International"
+    fonts = dict.fromkeys((
+        "Arab", "Armn", "Beng", "Cyrl", "Deva", "Ethi", "Geor", "Grek", "Gujr",
+        "Guru", "Hebr", "Khmr", "Knda", "Laoo", "Mlym", "Orya", "Sinh", "Taml", "Telu", "Thai",
+    ), international)
+    fonts.update(Hans="Solaris CDE Chinese Simplified", Hant="Solaris CDE Chinese Traditional",
+                 Jpan="DotGothic16", Hang="Noto Sans CJK KR")
+    families = preferences.setdefault("webkit", {}).setdefault("webprefs", {}).setdefault("fonts", {})
+    changed = False
+    for group in ("standard", "sansserif", "serif", "fixed"):
+        family = families.setdefault(group, {})
+        default_face = "Solaris CDE Pixel Mono" if group == "fixed" else "Solaris CDE Pixel"
+        for script, face in dict(fonts, Zyyy=default_face).items():
+            if family.get(script) != face and (not defaults_only or script not in family):
+                family[script] = face
+                changed = True
+    return changed
 
 
 def vivaldi_defaults():
@@ -297,7 +333,7 @@ def spicetify():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("component", choices=("workspace", "desktop-apps", "session-defaults", "panel-defaults", "app-appearance", "gtk-buttons",
-                                              "vivaldi", "vivaldi-defaults", "apps"))
+                                              "sound", "vivaldi", "vivaldi-defaults", "apps"))
     args = parser.parse_args()
     if args.component != "apps":
         try:
@@ -307,12 +343,14 @@ def main():
                 session_defaults()
             elif args.component == "panel-defaults":
                 session_defaults()
+                sound_theme(defaults_only=True)
                 gtk_appearance()
                 vivaldi_defaults()
             elif args.component == "app-appearance":
                 theme = command("kreadconfig6", "--file", "kdeglobals", "--group", "KDE", "--key", "LookAndFeelPackage")
                 if theme.strip() == "org.novesce.solariscde.desktop":
                     session_defaults()
+                    sound_theme(defaults_only=True)
                     gtk_appearance()
                     vivaldi_defaults()
             elif args.component == "vivaldi":
@@ -321,6 +359,8 @@ def main():
                 vivaldi_defaults()
             elif args.component == "gtk-buttons":
                 gtk_close_button()
+            elif args.component == "sound":
+                sound_theme()
             else:
                 desktop_apps()
         except (RuntimeError, OSError, ValueError, subprocess.CalledProcessError) as exc:

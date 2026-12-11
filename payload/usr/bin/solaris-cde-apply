@@ -2,14 +2,14 @@
 set -euo pipefail
 
 usage() {
-    printf '%s\n' 'Usage: solaris-cde-apply [--desktop-only | --session-defaults | --apps-only | --vivaldi-only | --with-login]'
+    printf '%s\n' 'Usage: solaris-cde-apply [--desktop-only | --session-defaults | --apps-only | --vivaldi-only | --sound-only | --with-login]'
 }
 
 mode=${1:-}
 if [[ $# -gt 1 ]]; then usage >&2; exit 2; fi
 case "$mode" in
     -h|--help) usage; exit 0 ;;
-    ''|--desktop-only|--session-defaults|--apps-only|--vivaldi-only|--with-login) ;;
+    ''|--desktop-only|--session-defaults|--apps-only|--vivaldi-only|--sound-only|--with-login) ;;
     *) usage >&2; exit 2 ;;
 esac
 if (( EUID == 0 )); then
@@ -30,6 +30,9 @@ flock -n 9 || { printf '%s\n' 'Solaris CDE setup is already running.' >&2; exit 
 
 if [[ "$mode" == --vivaldi-only ]]; then
     exec python "$share/configure.py" vivaldi
+fi
+if [[ "$mode" == --sound-only ]]; then
+    exec python "$share/configure.py" sound
 fi
 if [[ "$mode" == --session-defaults ]]; then
     python "$share/configure.py" session-defaults

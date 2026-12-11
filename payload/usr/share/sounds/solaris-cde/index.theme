@@ -1,0 +1,9 @@
+[Sound Theme]
+Name=Solaris CDE
+Comment=Common Desktop Environment Help Demo sounds and X bell
+Inherits=freedesktop
+Directories=stereo
+Example=theme-demo
+
+[stereo]
+OutputProfile=stereo
