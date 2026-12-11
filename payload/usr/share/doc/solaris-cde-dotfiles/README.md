@@ -50,7 +50,9 @@ Reopen apps after installing. To refresh the copied Spotify theme or apply the V
 
 Simplified and Traditional Chinese use pixel glyphs from [Fusion Pixel 12px](https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.11.10), with regional faces for Mainland China, Taiwan, and Hong Kong. Rebuild these faces with `python tools/build-chinese-pixel-fonts.py /path/to/fusion-pixel-font-12px-monospaced-otf-v2026.11.10.zip`.
 
-Vivaldi applies the pixel fonts to its tabs and address bar. Theme setup also configures the browser’s generic webpage fonts. Sites that specify their own fonts can still use those fonts. Webpage font settings take effect on the next launch after applying the theme.
+Vivaldi applies the pixel fonts to its tabs and address bar. Theme setup also configures the browser’s generic webpage fonts on the next launch.
+
+To use the pixel fonts on sites with their own fonts, open `vivaldi://extensions`, enable Developer mode, then select **Load unpacked** and choose `/usr/share/solaris-cde/vivaldi/web-fonts`. Reload open pages after installing. The **Solaris CDE Website Fonts** extension applies a local stylesheet to HTTP and HTTPS pages, including mixed-language text. It keeps monospace code and leaves common icon fonts and SVGs to the site. Disable it in Extensions to restore site fonts.
 
 The **Solaris CDE** sound theme uses clips from the open CDE Help Demo and a recreated X bell. Plasma’s Sound Theme settings can preview and select it. Run `solaris-cde-apply --sound-only` to select it directly.
 

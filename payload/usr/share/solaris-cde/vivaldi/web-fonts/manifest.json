@@ -1,0 +1,19 @@
+{
+    "manifest_version": 3,
+    "name": "Solaris CDE Website Fonts",
+    "version": "1.0.0",
+    "description": "Use the installed Solaris CDE pixel fonts for webpage text.",
+    "permissions": ["scripting"],
+    "host_permissions": ["http://*/*", "https://*/*"],
+    "background": {
+        "service_worker": "web-fonts.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["http://*/*", "https://*/*"],
+            "js": ["request-stylesheet.js"],
+            "run_at": "document_start",
+            "all_frames": true
+        }
+    ]
+}

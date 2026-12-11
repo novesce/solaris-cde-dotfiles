@@ -1,0 +1,32 @@
+:root {
+    --solaris-cde-web-latin: "Solaris CDE Pixel";
+    --solaris-cde-web-cjk: "DotGothic16", "Solaris CDE Chinese Simplified", "Noto Sans CJK JP";
+    --solaris-cde-web-generic: sans-serif;
+}
+
+:where(:lang(zh)) { --solaris-cde-web-cjk: "Solaris CDE Chinese Simplified", "Noto Sans CJK SC"; }
+:where(:lang(zh-Hant)) { --solaris-cde-web-cjk: "Solaris CDE Chinese Traditional", "Noto Sans CJK TC"; }
+:where(:lang(zh-TW), :lang(zh-Hant-TW)) { --solaris-cde-web-cjk: "Solaris CDE Chinese Taiwan", "Noto Sans CJK TC"; }
+:where(:lang(zh-HK), :lang(zh-MO), :lang(zh-Hant-HK), :lang(zh-Hant-MO)) {
+    --solaris-cde-web-cjk: "Solaris CDE Chinese Hong Kong", "Noto Sans CJK HK";
+}
+:where(:lang(ja)) { --solaris-cde-web-cjk: "DotGothic16", "Noto Sans CJK JP"; }
+:where(:lang(ko)) { --solaris-cde-web-cjk: "Noto Sans CJK KR"; }
+
+:where(pre, code, kbd, samp, tt) {
+    --solaris-cde-web-latin: "Solaris CDE Pixel Mono";
+    --solaris-cde-web-generic: monospace;
+}
+
+/* Keep site-defined symbol fonts on common icon elements. */
+:where(body, body *):not(:where(
+    svg, svg *, math, math *,
+    [role="img"], [role="img"] *,
+    .material-icons, [class*="material-icons-"], [class*="material-symbols-"],
+    .fa, .fas, .far, .fab, [class*="fa-solid"], [class*="fa-regular"], [class*="fa-brands"],
+    .bi, .glyphicon, .iconfont, .codicon, .octicon,
+    :is(i, span)[class~="icon"], :is(i, span)[class^="icon-"]
+)) {
+    font-family: var(--solaris-cde-web-latin), "Solaris CDE Pixel International",
+        var(--solaris-cde-web-cjk), "Noto Sans Thai Looped", var(--solaris-cde-web-generic) !important;
+}
