@@ -15,6 +15,7 @@ from time import sleep
 ASSETS = Path(__file__).resolve().parent
 HOME = Path.home()
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", HOME / ".config"))
+DATA = Path(os.environ.get("XDG_DATA_HOME", HOME / ".local/share"))
 STATE = Path(os.environ.get("XDG_STATE_HOME", HOME / ".local/state")) / "solaris-cde"
 KWIN = ("org.kde.KWin", "/VirtualDesktopManager", "org.kde.KWin.VirtualDesktopManager")
 GTK_CONFIG = ("org.kde.GtkConfig", "/GtkConfig")
@@ -227,11 +228,50 @@ def vivaldi(defaults_only=False):
     STATE.mkdir(parents=True, exist_ok=True)
     with (STATE / "vivaldi.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        vivaldi_website_fonts(defaults_only)
         if running("vivaldi-bin") or running("vivaldi") or running("vivaldi-stable"):
             if defaults_only:
                 return
             raise RuntimeError("Quit Vivaldi before applying its theme.")
         vivaldi_profile(defaults_only)
+
+
+def vivaldi_website_fonts(defaults_only):
+    applied = STATE / "vivaldi-website-fonts"
+    if defaults_only and applied.is_file():
+        return
+
+    flags = CONFIG / "vivaldi-stable.conf"
+    original = flags.read_text(encoding="utf-8") if flags.is_file() else ""
+    extension = ASSETS / "vivaldi" / "web-fonts"
+    local_copy = DATA / "vivaldi" / "solaris-cde-web-fonts"
+    existing = {str(extension)}
+    if (local_copy / "manifest.json").is_file():
+        existing.add(str(local_copy))
+
+    lines = original.splitlines(keepends=True)
+    # Vivaldi reads whitespace-separated flags and Chromium uses the last value.
+    for index in range(len(lines) - 1, -1, -1):
+        line = lines[index]
+        if line.lstrip().startswith("#"):
+            continue
+        matches = list(re.finditer(r"(?<!\S)--load-extension=([^\s]*)", line))
+        if matches:
+            paths = matches[-1]
+            if existing.isdisjoint(paths[1].split(",")):
+                value = ",".join(filter(None, (paths[1], str(extension))))
+                lines[index] = line[:paths.start(1)] + value + line[paths.end(1):]
+            break
+    else:
+        if original and not original.endswith("\n"):
+            lines.append("\n")
+        lines.append(f"--load-extension={extension}\n")
+
+    updated = "".join(lines)
+    if updated != original:
+        backup_file(flags, STATE / "original-vivaldi" / flags.name)
+        write_text(flags.resolve(), updated)
+    write_text(applied, "Solaris CDE Website Fonts\n")
 
 
 def vivaldi_profile(defaults_only):

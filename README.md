@@ -52,7 +52,7 @@ Simplified and Traditional Chinese use pixel glyphs from [Fusion Pixel 12px](htt
 
 Vivaldi applies the pixel fonts to its tabs and address bar. Theme setup also configures the browser’s generic webpage fonts on the next launch.
 
-To use the pixel fonts on sites with their own fonts, open `vivaldi://extensions`, enable Developer mode, then select **Load unpacked** and choose `/usr/share/solaris-cde/vivaldi/web-fonts`. Reload open pages after installing. The **Solaris CDE Website Fonts** extension applies a local stylesheet to HTTP and HTTPS pages, including mixed-language text. It keeps monospace code and leaves common icon fonts and SVGs to the site. Disable it in Extensions to restore site fonts.
+The desktop layout, sign-in setup, and Front Panel browser launcher enable **Solaris CDE Website Fonts** automatically for Vivaldi Stable. The extension takes effect the next time Vivaldi starts, including on sites that supply their own fonts. It applies a local stylesheet to HTTP and HTTPS pages, including mixed-language text. It keeps monospace code and leaves common icon fonts and SVGs to the site. To restore site fonts, remove the extension's path from the `--load-extension` option in `${XDG_CONFIG_HOME:-$HOME/.config}/vivaldi-stable.conf` and restart Vivaldi.
 
 The **Solaris CDE** sound theme uses clips from the open CDE Help Demo and a recreated X bell. Plasma’s Sound Theme settings can preview and select it. Run `solaris-cde-apply --sound-only` to select it directly.
 

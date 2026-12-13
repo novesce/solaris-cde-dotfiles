@@ -1,6 +1,6 @@
 pkgname=solaris-cde-dotfiles
 pkgver=1.4.2
-pkgrel=6
+pkgrel=7
 pkgdesc='Solaris CDE appearance, Front Panel and app themes for Plasma 6'
 arch=('any')
 url='https://github.com/novesce/solaris-cde-dotfiles'
