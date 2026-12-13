@@ -20,7 +20,7 @@ The desktop layout and terminal setup apply the CDE title-bar colors, bevels, an
 
 The Front Panel and the Solaris CDE sign-in setup both configure the four workspaces and select the `Solaris 9 Modern` Konsole profile. It uses the Solaris indigo palette and a wider terminal with 14 px Lucida Typewriter. If you have already selected the white `Solaris 9 dtterm` profile, the setup keeps it selected. Run `solaris-cde-apply --session-defaults` to apply the workspaces and Konsole profile immediately while keeping your panels and widgets. Reopen Konsole to load the updated profile. The full terminal setup also applies the bundled `Solaris CDE File Manager` scheme to Dolphin.
 
-The desktop layout creates the laptop’s top bar with the CDE Applications icon, quick launchers, a text task list, and the system tray. The setup retains custom workspace names and extra workspaces. The dock gets a crimson frame when it has focus or when the current workspace has no visible application windows. Plasma's default Meta+Alt+P shortcut cycles focus through the panels.
+The desktop layout creates the top bar with the CDE Applications icon, quick launchers, a text task list, and the system tray. Pinned apps and open windows share one row. To update an existing top bar and keep its pinned apps, use `solaris-cde-apply --desktop-only`. The setup retains custom workspace names and extra workspaces. The dock gets a crimson frame when it has focus or when the current workspace has no visible application windows. Plasma's default Meta+Alt+P shortcut cycles focus through the panels.
 
 ## Performance Meter
 

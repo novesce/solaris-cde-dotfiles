@@ -27,8 +27,6 @@ if (existing.length === 0) {
     const tasks = stock.addWidget("org.kde.plasma.taskmanager");
     tasks.currentConfigGroup = ["General"];
     tasks.writeConfig("launchers", "");
-    tasks.writeConfig("forceStripes", true);
-    tasks.writeConfig("maxStripes", 2);
     tasks.writeConfig("onlyGroupWhenFull", false);
     stock.addWidget("org.kde.plasma.systemtray");
 }
@@ -64,6 +62,12 @@ if (stock && stock.id !== front.id) {
     stock.lengthMode = "fill";
     stock.opacity = "translucent";
     stock.hiding = "autohide";
+
+    for (const tasks of stock.widgets().filter(widget => taskManagers.includes(widget.type))) {
+        tasks.currentConfigGroup = ["General"];
+        tasks.writeConfig("forceStripes", false);
+        tasks.writeConfig("maxStripes", 1);
+    }
 
     for (const launcher of stock.widgets("org.kde.plasma.kicker")) {
         launcher.currentConfigGroup = ["General"];
