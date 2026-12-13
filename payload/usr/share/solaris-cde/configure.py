@@ -1,6 +1,7 @@
 """Apply the desktop presets and the app themes using their native config formats."""
 
 import argparse
+from configparser import ConfigParser, Error as ConfigError
 import fcntl
 import json
 import os
@@ -218,6 +219,87 @@ def desktop_apps():
     command("kwriteconfig6", "--file", file, "--group", "UiSettings", "--key", "ColorScheme", "SolarisCDEFileManager")
     gtk_appearance()
     vivaldi_defaults()
+    firefox_defaults()
+
+
+def firefox_styles(defaults_only):
+    profiles = set()
+    for root in (CONFIG / "mozilla" / "firefox", HOME / ".mozilla" / "firefox"):
+        settings = ConfigParser(interpolation=None)
+        settings.read(root / "profiles.ini", encoding="utf-8")
+        for name in settings.sections():
+            if name.startswith("Profile") and settings[name].get("Path"):
+                path = root / settings[name]["Path"]
+                if path.is_dir():
+                    profiles.add(path.resolve())
+
+    css = (ASSETS / "vivaldi" / "web-fonts" / "web-fonts.css").read_text(encoding="utf-8")
+    web_only = '@-moz-document url-prefix("http://"), url-prefix("https://") {\n' + css + "}\n"
+    interface = (ASSETS / "firefox" / "userChrome.css").read_text(encoding="utf-8")
+    styles = (("userContent.css", "solaris-cde-web-fonts.css", web_only),
+              ("userChrome.css", "solaris-cde-interface.css", interface))
+    titlebar_key = "browser.tabs.inTitlebar"
+    old_titlebar_pref = f'user_pref("{titlebar_key}", 0);'
+    preferences = {"toolkit.legacyUserProfileCustomizations.stylesheets": "true", titlebar_key: "1"}
+    for profile in sorted(profiles):
+        chrome = profile / "chrome"
+        prefs = profile / "user.js"
+        backup = STATE / "original-browser-fonts" / "firefox" / profile.name
+        initialize = any(not (chrome / name).is_file() for _, name, _ in styles)
+        for filename, name, css in styles:
+            firefox_stylesheet(chrome / filename, chrome / name, css, backup, defaults_only)
+        original_prefs = prefs.read_text(encoding="utf-8") if prefs.is_file() else ""
+        updated = original_prefs
+        for key, value in preferences.items():
+            pref = f'user_pref("{key}", {value});'
+            declarations = list(re.finditer(rf'''(?m)^[ \t]*user_pref\(\s*["']{re.escape(key)}["'].*''', updated))
+            current = declarations[-1] if declarations else None
+            previous = current[0].strip() if current else ""
+            migrate = key == titlebar_key and previous == old_titlebar_pref
+            if previous == pref or (defaults_only and not initialize and not migrate):
+                continue
+            if migrate:
+                updated = updated[:current.start()] + pref + updated[current.end():]
+            else:
+                separator = "" if not updated or updated.endswith("\n") else "\n"
+                updated += separator + pref + "\n"
+        if updated != original_prefs:
+            backup_file(prefs, backup / prefs.name)
+            write_text(prefs.resolve(), updated)
+
+
+def firefox_stylesheet(path, stylesheet, css, backup, defaults_only):
+    original = path.read_text(encoding="utf-8") if path.is_file() else ""
+    include = f'@import url("{stylesheet.name}");'
+    if include not in original.splitlines():
+        # Removing the import after setup opts out of that stylesheet.
+        if defaults_only and stylesheet.is_file():
+            return
+        charset = re.match(r'@charset "[^"]+";\n?', original)
+        insertion = charset.end() if charset else 0
+        prefix = original[:insertion].rstrip("\n") + "\n" if charset else ""
+        backup_file(path, backup / path.name)
+        write_text(path.resolve(), prefix + include + "\n" + original[insertion:])
+    if not stylesheet.is_file() or stylesheet.read_text(encoding="utf-8") != css:
+        write_text(stylesheet.resolve(), css)
+
+
+def firefox(defaults_only=False):
+    if not shutil.which("firefox"):
+        if not defaults_only:
+            print("Firefox is optional. Install it and open it once to create a profile.")
+        return
+    STATE.mkdir(parents=True, exist_ok=True)
+    with (STATE / "browser-fonts.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        firefox_styles(defaults_only)
+
+
+def firefox_defaults():
+    try:
+        firefox(defaults_only=True)
+    except (OSError, ValueError, ConfigError) as exc:
+        print(f"Firefox defaults: {exc}", file=os.sys.stderr)
 
 
 def vivaldi(defaults_only=False):
@@ -373,7 +455,7 @@ def spicetify():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("component", choices=("workspace", "desktop-apps", "session-defaults", "panel-defaults", "app-appearance", "gtk-buttons",
-                                              "sound", "vivaldi", "vivaldi-defaults", "apps"))
+                                              "sound", "vivaldi", "vivaldi-defaults", "firefox", "apps"))
     args = parser.parse_args()
     if args.component != "apps":
         try:
@@ -386,6 +468,7 @@ def main():
                 sound_theme(defaults_only=True)
                 gtk_appearance()
                 vivaldi_defaults()
+                firefox_defaults()
             elif args.component == "app-appearance":
                 theme = command("kreadconfig6", "--file", "kdeglobals", "--group", "KDE", "--key", "LookAndFeelPackage")
                 if theme.strip() == "org.novesce.solariscde.desktop":
@@ -393,8 +476,11 @@ def main():
                     sound_theme(defaults_only=True)
                     gtk_appearance()
                     vivaldi_defaults()
+                    firefox_defaults()
             elif args.component == "vivaldi":
                 vivaldi()
+            elif args.component == "firefox":
+                firefox()
             elif args.component == "vivaldi-defaults":
                 vivaldi_defaults()
             elif args.component == "gtk-buttons":
@@ -403,15 +489,15 @@ def main():
                 sound_theme()
             else:
                 desktop_apps()
-        except (RuntimeError, OSError, ValueError, subprocess.CalledProcessError) as exc:
+        except (RuntimeError, OSError, ValueError, ConfigError, subprocess.CalledProcessError) as exc:
             raise SystemExit(getattr(exc, "stderr", None) or str(exc)) from exc
         return 0
 
     failures = 0
-    for apply in (vivaldi, spicetify):
+    for apply in (vivaldi, firefox, spicetify):
         try:
             apply()
-        except (RuntimeError, OSError, ValueError, subprocess.CalledProcessError) as exc:
+        except (RuntimeError, OSError, ValueError, ConfigError, subprocess.CalledProcessError) as exc:
             print(f"{apply.__name__}: {getattr(exc, 'stderr', None) or exc}", file=os.sys.stderr)
             failures += 1
     return int(failures > 0)

@@ -54,6 +54,10 @@ Vivaldi applies the pixel fonts to its tabs and address bar. Theme setup also co
 
 The desktop layout, sign-in setup, and Front Panel browser launcher enable **Solaris CDE Website Fonts** automatically for Vivaldi Stable. The extension takes effect the next time Vivaldi starts, including on sites that supply their own fonts. It applies a local stylesheet to HTTP and HTTPS pages, including mixed-language text. It keeps monospace code and leaves common icon fonts and SVGs to the site. To restore site fonts, remove the extension's path from the `--load-extension` option in `${XDG_CONFIG_HOME:-$HOME/.config}/vivaldi-stable.conf` and restart Vivaldi.
 
+Firefox uses square beveled tabs, a crimson selected tab, integrated window controls, pixel lettering, and a recessed address field. Website fonts use the same stylesheet as the bundled Vivaldi extension, including Thai and the Google Classroom icon fix. The desktop and sign-in setup style existing native Firefox profiles. If you install Firefox later, open it once to create a profile and run `solaris-cde-apply --firefox-only`. Restart Firefox to load the settings.
+
+The setup adds imports to each profile's `chrome/userChrome.css` and `chrome/userContent.css`. Remove the corresponding Solaris CDE import to restore Firefox's standard interface or site fonts.
+
 The **Solaris CDE** sound theme uses clips from the open CDE Help Demo and a recreated X bell. Plasma’s Sound Theme settings can preview and select it. Run `solaris-cde-apply --sound-only` to select it directly.
 
 The **Solaris CDE (Cursors)** theme uses the [X11 cursor font](https://xorg.freedesktop.org/releases/individual/font/) selected by [CDE’s window manager](https://github.com/cdesktopenv/cde/blob/d35c607e3a722201c6cd3213491a9483d40ef13e/cde/programs/dtwm/WmInitWs.c#L1805) and the original Motif hourglass. Select it under System Settings → Colors & Themes → Cursors, or apply the Solaris CDE Global Theme. The original size is 16 px. Breeze supplies pointers for newer actions without a classic equivalent.

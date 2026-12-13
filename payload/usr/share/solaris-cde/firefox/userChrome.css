@@ -1,0 +1,114 @@
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+    :root {
+        --cde-panel: #adb5c6;
+        --cde-ink: #191823;
+        --cde-light: #dedee7;
+        --cde-shadow: #5a636b;
+        --cde-selection: #b54a7b;
+        --cde-selection-light: #deadc6;
+        --cde-selection-shadow: #59243e;
+        --cde-indigo: #63639c;
+        --cde-raised: inset 1px 1px var(--cde-light), inset -1px -1px var(--cde-shadow);
+        --cde-sunken: inset 1px 1px var(--cde-shadow), inset -1px -1px var(--cde-light);
+        --cde-font: "Solaris CDE Pixel", "Solaris CDE Pixel International", "DotGothic16",
+            "Solaris CDE Chinese Simplified", "Noto Sans CJK JP", "Noto Sans Thai Looped", sans-serif;
+        --tab-border-radius: 0px !important;
+        --toolbarbutton-border-radius: 0px !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"]) #navigator-toolbox {
+        --toolbar-bgcolor: var(--cde-panel) !important;
+        --toolbar-color: var(--cde-ink) !important;
+        --lwt-toolbar-field-background-color: #fff !important;
+        --lwt-toolbar-field-color: var(--cde-ink) !important;
+        background: var(--cde-panel) !important;
+        color: var(--cde-ink) !important;
+        font-family: var(--cde-font) !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"]) :is(#TabsToolbar, #nav-bar, #PersonalToolbar, #toolbar-menubar) {
+        background: var(--cde-panel) !important;
+        color: var(--cde-ink) !important;
+        box-shadow: var(--cde-raised) !important;
+        font-family: var(--cde-font) !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"]) .tabbrowser-tab .tab-background {
+        background: var(--cde-panel) !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: var(--cde-raised) !important;
+        outline: 1px solid var(--cde-shadow) !important;
+        outline-offset: -1px;
+    }
+
+    :root:not([privatebrowsingmode="temporary"]) .tabbrowser-tab:hover .tab-background {
+        background: var(--cde-light) !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"])
+        .tabbrowser-tab:is([selected], [visuallyselected]) .tab-background {
+        background: var(--cde-selection) !important;
+        box-shadow: inset 1px 1px var(--cde-selection-light),
+            inset -1px -1px var(--cde-selection-shadow) !important;
+        outline-color: var(--cde-selection-shadow) !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"]) .tabbrowser-tab .tab-content {
+        color: var(--cde-ink) !important;
+        font-family: var(--cde-font) !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"])
+        .tabbrowser-tab:is([selected], [visuallyselected]) .tab-content {
+        color: #fff !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"]) #navigator-toolbox
+        :is(.toolbarbutton-icon, .toolbarbutton-badge-stack, .toolbarbutton-text, .tab-close-button) {
+        border-radius: 0 !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"]) #navigator-toolbox .titlebar-button:not(:hover, :active) {
+        background: var(--cde-panel) !important;
+        color: var(--cde-ink) !important;
+        border-radius: 0 !important;
+        box-shadow: var(--cde-raised) !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"]) :is(#nav-bar, #PersonalToolbar)
+        toolbarbutton:not([disabled], [open], [checked], .bookmark-item)
+        > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+        background: var(--cde-panel) !important;
+        box-shadow: var(--cde-raised) !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"]) :is(#nav-bar, #PersonalToolbar)
+        toolbarbutton:is([open], [checked], :active)
+        > :is(.toolbarbutton-icon, .toolbarbutton-badge-stack) {
+        box-shadow: var(--cde-sunken) !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"]) :is(#urlbar, #searchbar) {
+        color: var(--cde-ink) !important;
+        border-radius: 0 !important;
+        font-family: var(--cde-font) !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"])
+        :is(#urlbar-background, #urlbar .urlbar-background, #searchbar .searchbar-textbox) {
+        background: #fff !important;
+        border-radius: 0 !important;
+        box-shadow: var(--cde-sunken) !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"]) #urlbar
+        :is(.urlbar-input-container, #urlbar-label-box, #urlbar-search-mode-indicator, #urlbar-zoom-button) {
+        border-radius: 0 !important;
+    }
+
+    :root:not([privatebrowsingmode="temporary"]) #urlbar[focused] :is(#urlbar-background, .urlbar-background) {
+        outline: 1px solid var(--cde-indigo) !important;
+        outline-offset: -2px;
+    }
+}
