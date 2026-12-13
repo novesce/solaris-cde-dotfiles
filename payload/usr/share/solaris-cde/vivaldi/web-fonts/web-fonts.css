@@ -18,11 +18,14 @@
     --solaris-cde-web-generic: monospace;
 }
 
-/* Keep site-defined symbol fonts on common icon elements. */
+/* Preserve icon ligatures, including Google's icon classes without a Material prefix. */
 :where(body, body *):not(:where(
     svg, svg *, math, math *,
     [role="img"], [role="img"] *,
-    .material-icons, [class*="material-icons-"], [class*="material-symbols-"],
+    mat-icon, .material-icons, [class*="material-icons-"],
+    .material-symbols, [class*="material-symbols-"],
+    .google-material-icons, .google-symbols, .DPvwYc, .NMm5M,
+    :is(i, span).notranslate[aria-hidden="true"],
     .fa, .fas, .far, .fab, [class*="fa-solid"], [class*="fa-regular"], [class*="fa-brands"],
     .bi, .glyphicon, .iconfont, .codicon, .octicon,
     :is(i, span)[class~="icon"], :is(i, span)[class^="icon-"]
