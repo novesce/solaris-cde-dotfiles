@@ -8,16 +8,9 @@ Rectangle {
     property int edge: 1
     color: "#adb5c6"
 
-    Rectangle {
-        anchors { top: parent.top; left: parent.left; right: parent.right }
-        height: frame.edge
-        color: frame.inset ? frame.darkEdge : frame.lightEdge
-    }
-    Rectangle {
-        anchors { top: parent.top; left: parent.left; bottom: parent.bottom }
-        width: frame.edge
-        color: frame.inset ? frame.darkEdge : frame.lightEdge
-    }
+    border.width: edge
+    border.color: inset ? darkEdge : lightEdge
+
     Rectangle {
         anchors { bottom: parent.bottom; left: parent.left; right: parent.right }
         height: frame.edge

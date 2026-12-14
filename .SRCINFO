@@ -1,16 +1,18 @@
 pkgbase = solaris-cde-dotfiles
 	pkgdesc = Solaris CDE appearance, Front Panel and app themes for Plasma 6
 	pkgver = 1.4.2
-	pkgrel = 18
+	pkgrel = 21
 	url = https://github.com/novesce/solaris-cde-dotfiles
 	install = solaris-cde-dotfiles.install
-	arch = any
+	arch = x86_64
+	arch = aarch64
 	license = GPL-2.0-or-later
 	license = LGPL-2.1-or-later
 	license = OFL-1.1
 	license = CC-BY-SA-3.0
 	license = custom:font-notices
 	license = custom:wallpaper
+	makedepends = cmake
 	depends = plasma-desktop>=6.8
 	depends = plasma-workspace>=6.8
 	depends = aurorae>=6.8
@@ -25,6 +27,7 @@ pkgbase = solaris-cde-dotfiles
 	depends = kate
 	depends = konsole
 	depends = qt6-tools
+	depends = qt6-declarative
 	depends = python
 	depends = procps-ng
 	depends = util-linux

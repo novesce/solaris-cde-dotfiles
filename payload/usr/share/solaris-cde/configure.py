@@ -11,7 +11,7 @@ import shutil
 import stat
 import subprocess
 from tempfile import NamedTemporaryFile
-from time import sleep
+from time import sleep, time
 
 ASSETS = Path(__file__).resolve().parent
 HOME = Path.home()
@@ -168,15 +168,16 @@ def gtk_close_button():
 def konsole_defaults():
     file = "konsolerc"
     read = ("kreadconfig6", "--file", file, "--group")
-    profile = command(*read, "Desktop Entry", "--key", "DefaultProfile").strip()
-    default_profile = profile if profile == "Solaris9Dtterm.profile" else "Solaris9Modern.profile"
     settings = (
-        ("Desktop Entry", "DefaultProfile", default_profile),
+        ("Desktop Entry", "DefaultProfile", "Solaris9Modern.profile"),
         ("KonsoleWindow", "RememberWindowSize", "false"),
         ("MainWindow", "MenuBar", "Enabled"),
     )
     for group, key, value in settings:
-        if command(*read, group, "--key", key).strip() != value:
+        current = command(*read, group, "--key", key).strip()
+        if key == "DefaultProfile" and current == "Solaris9Dtterm.profile":
+            continue
+        if current != value:
             backup_file(CONFIG / file, STATE / "original-desktop-apps" / file)
             command("kwriteconfig6", "--file", file, "--group", group, "--key", key, value)
 
@@ -185,6 +186,67 @@ def session_defaults():
     konsole_defaults()
     workspaces()
     cursor_defaults()
+    animation_defaults()
+
+
+def startup_defaults():
+    # XDG autostart and each new panel can request the same work at sign-in.
+    runtime = Path(os.environ.get("XDG_RUNTIME_DIR") or STATE)
+    runtime.mkdir(parents=True, exist_ok=True)
+    with (runtime / "solaris-cde-startup.lock").open("a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        last = os.fstat(lock.fileno())
+        if last.st_size and 0 <= time() - last.st_mtime < 10:
+            return
+        session_defaults()
+        sound_theme(defaults_only=True)
+        gtk_appearance()
+        vivaldi_defaults()
+        firefox_defaults()
+        lock.truncate(0)
+        lock.write("done\n")
+
+
+def animation_defaults():
+    args = ("--file", "kdeglobals", "--group", "KDE", "--key", "AnimationDurationFactor")
+    if command("kreadconfig6", *args).strip():
+        return
+    backup_file(CONFIG / "kdeglobals", STATE / "original-desktop-apps" / "kdeglobals")
+    command("kwriteconfig6", "--notify", *args, "0")
+    command("qdbus6", "org.kde.KWin", "/KWin", "org.kde.KWin.reconfigure")
+
+
+def overview_hot_corner(lightweight):
+    standard = "overview"
+    solaris = "solaris-cde-switcher"
+    source, target = (standard, solaris) if lightweight else (solaris, standard)
+    effects = ("qdbus6", "org.kde.KWin", "/Effects")
+    if command(*effects, "isEffectLoaded", target).strip() != "true":
+        if command(*effects, "loadEffect", target).strip() != "true":
+            raise RuntimeError(f"KWin could not load {target}.")
+
+    def border_arguments(effect):
+        return ("--file", "kwinrc", "--group", f"Effect-{effect}", "--key", "BorderActivate")
+
+    corners = []
+    for effect in (source, target):
+        # KWin reserves ElectricTopLeft (7) for its Overview when no entry exists.
+        default = "7" if effect == standard else ""
+        edges = command("kreadconfig6", *border_arguments(effect), "--default", default)
+        corners.extend(edge for edge in edges.strip().split(",") if edge in tuple("01234567"))
+
+    backup_file(CONFIG / "kwinrc", STATE / "original-overview" / "kwinrc")
+    command("kwriteconfig6", *border_arguments(target), ",".join(dict.fromkeys(corners)))
+    command("kwriteconfig6", *border_arguments(source), "")
+    command("kwriteconfig6", "--file", "kwinrc", "--group", "Plugins", "--key", f"{solaris}Enabled",
+            "true" if lightweight else "false")
+    if not lightweight:
+        command("kwriteconfig6", "--file", "kwinrc", "--group", "Plugins", "--key", "overviewEnabled", "true")
+
+    command("qdbus6", "org.kde.KWin", "/KWin", "org.kde.KWin.reconfigure")
+    command(*effects, "reconfigureEffect", standard)
+    if lightweight:
+        command(*effects, "reconfigureEffect", solaris)
 
 
 def cursor_defaults():
@@ -233,6 +295,8 @@ def firefox_styles(defaults_only):
                 if path.is_dir():
                     profiles.add(path.resolve())
 
+    if not profiles:
+        return
     css = (ASSETS / "vivaldi" / "web-fonts" / "web-fonts.css").read_text(encoding="utf-8")
     web_only = '@-moz-document url-prefix("http://"), url-prefix("https://") {\n' + css + "}\n"
     interface = (ASSETS / "firefox" / "userChrome.css").read_text(encoding="utf-8")
@@ -318,7 +382,7 @@ def vivaldi(defaults_only=False):
     with (STATE / "vivaldi.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         vivaldi_website_fonts(defaults_only)
-        if running("vivaldi-bin") or running("vivaldi") or running("vivaldi-stable"):
+        if running("vivaldi(-bin|-stable)?"):
             if defaults_only:
                 return
             raise RuntimeError("Quit Vivaldi before applying its theme.")
@@ -462,7 +526,8 @@ def spicetify():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("component", choices=("workspace", "desktop-apps", "session-defaults", "panel-defaults", "app-appearance", "gtk-buttons",
-                                              "sound", "vivaldi", "vivaldi-defaults", "firefox", "apps"))
+                                              "sound", "vivaldi", "vivaldi-defaults", "firefox", "apps",
+                                              "lightweight-overview", "standard-overview"))
     args = parser.parse_args()
     if args.component != "apps":
         try:
@@ -470,20 +535,14 @@ def main():
                 workspaces()
             elif args.component == "session-defaults":
                 session_defaults()
+            elif args.component in ("lightweight-overview", "standard-overview"):
+                overview_hot_corner(lightweight=args.component == "lightweight-overview")
             elif args.component == "panel-defaults":
-                session_defaults()
-                sound_theme(defaults_only=True)
-                gtk_appearance()
-                vivaldi_defaults()
-                firefox_defaults()
+                startup_defaults()
             elif args.component == "app-appearance":
                 theme = command("kreadconfig6", "--file", "kdeglobals", "--group", "KDE", "--key", "LookAndFeelPackage")
                 if theme.strip() == "org.novesce.solariscde.desktop":
-                    session_defaults()
-                    sound_theme(defaults_only=True)
-                    gtk_appearance()
-                    vivaldi_defaults()
-                    firefox_defaults()
+                    startup_defaults()
             elif args.component == "vivaldi":
                 vivaldi()
             elif args.component == "firefox":

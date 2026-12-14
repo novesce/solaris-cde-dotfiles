@@ -24,7 +24,11 @@ The desktop layout creates the top bar with the CDE Applications icon, quick lau
 
 ## Performance Meter
 
-The CPU and disk bars start when the Front Panel loads. Click `cpu disk` to open Plasma System Monitor. The meter samples CPU use and completed physical-drive transfers every two seconds. The bars switch from blue to red above 50% CPU and 20 disk operations per second. The disk bar has a 40 operations/s scale, and the tooltip shows the full measured rate.
+The CPU and disk bars start when the Front Panel loads. Click `cpu disk` to open Plasma System Monitor. A native sampler reads the Linux CPU and physical-drive counters every two seconds inside Plasma. Sampling stops when the meter is hidden. The bars switch from blue to red above 50% CPU and 20 disk operations per second. The disk bar has a 40 operations/s scale, and the tooltip shows the full measured rate.
+
+Solaris CDE defaults to instant desktop transitions, including KDE Overview. Set a different animation speed in System Settings to override the default.
+
+For a faster hot corner, run `solaris-cde-apply --lightweight-overview`. It opens the Solaris CDE workspace and window switcher, which uses titles and app icons instead of live previews. Enter opens the selected window and Esc closes the switcher. KDE Overview stays available on Meta+W. Run `solaris-cde-apply --standard-overview` to return the corner to KDE Overview.
 
 ## Hyfetch
 
@@ -70,7 +74,7 @@ The first application of each component saves existing files under `${XDG_STATE_
 
 ## Editing the dotfiles
 
-The package installs the contents of `payload`. Edit the theme and configuration files there, then build again with `makepkg -f`.
+The package installs the contents of `payload` and builds the Front Panel sampler from `native/front-panel`. Build again with `makepkg -f` after editing either directory.
 
 To rebuild the pixel fonts, run `python tools/build-pixel-fonts.py` with Pillow, FontTools, Fontconfig, and the X.Org 75 dpi fonts installed.
 

@@ -17,6 +17,7 @@ Theme=commonality
 
 [kdeglobals][KDE]
 widgetStyle=Windows
+AnimationDurationFactor=0
 
 [kdeglobals][WM]
 activeFont=B&H Lucida,10,-1,5,700,0,0,0,0,0,0,0,0,0,0,1

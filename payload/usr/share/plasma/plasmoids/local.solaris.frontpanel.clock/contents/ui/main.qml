@@ -148,6 +148,56 @@ PlasmoidItem {
         }
     }
 
+    Component {
+        id: clockFace
+        ClockHands { time: root.now }
+    }
+
+    Component {
+        id: calendarFace
+        Item {
+            BitmapLabel {
+                width: 36
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: 8
+                text: Qt.formatDate(root.now, "MMM")
+                centered: true
+                dark: true
+            }
+            BitmapLabel {
+                width: 36
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: 23
+                text: Qt.formatDate(root.now, "d")
+                centered: true
+                dark: true
+            }
+        }
+    }
+
+    component MeterFace: Item {
+        readonly property PerformanceMeter meter: performanceMeter.item as PerformanceMeter
+        Image {
+            id: meterLabels
+            anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 6 }
+            source: "../images/meter-labels.png"
+            smooth: false
+        }
+        Loader {
+            id: performanceMeter
+            source: "PerformanceMeter.qml"
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.horizontalCenterOffset: -3
+            anchors.bottom: meterLabels.top
+            anchors.bottomMargin: 1
+        }
+    }
+
+    Component {
+        id: meterFace
+        MeterFace {}
+    }
+
     component ControlTile: ColumnLayout {
         id: tile
         required property var control
@@ -205,50 +255,27 @@ PlasmoidItem {
                     visible: tile.control.icon !== "performance"
                 }
                 Loader {
-                    anchors.fill: art
-                    active: tile.control.icon === "clock"
-                    sourceComponent: ClockHands { time: root.now }
-                }
-                BitmapLabel {
-                    visible: tile.control.icon === "calendar"
-                    width: 36
-                    anchors.horizontalCenter: art.horizontalCenter
-                    y: art.y + 8
-                    text: Qt.formatDate(root.now, "MMM")
-                    centered: true
-                    dark: true
-                }
-                BitmapLabel {
-                    visible: tile.control.icon === "calendar"
-                    width: 36
-                    anchors.horizontalCenter: art.horizontalCenter
-                    y: art.y + 23
-                    text: Qt.formatDate(root.now, "d")
-                    centered: true
-                    dark: true
-                }
-                Image {
-                    id: meterLabels
-                    visible: tile.control.icon === "performance"
-                    anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 6 }
-                    source: "../images/meter-labels.png"
-                    smooth: false
-                }
-                Loader {
-                    id: performanceMeter
-                    readonly property PerformanceMeter meter: item as PerformanceMeter
-                    active: tile.control.icon === "performance" && !root.minimized
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.horizontalCenterOffset: -3
-                    anchors.bottom: meterLabels.top
-                    anchors.bottomMargin: 1
-                    source: "PerformanceMeter.qml"
+                    id: overlay
+                    active: !root.minimized
+                    anchors.fill: tile.control.icon === "performance" ? parent : art
+                    sourceComponent: {
+                        switch (tile.control.icon) {
+                        case "clock": return clockFace;
+                        case "calendar": return calendarFace;
+                        case "performance": return meterFace;
+                        default: return null;
+                        }
+                    }
                 }
             }
             Controls.ToolTip.visible: hovered
-            Controls.ToolTip.text: tile.control.icon === "clock"
-                ? Qt.formatTime(root.now, Qt.locale().timeFormat(Locale.ShortFormat)) + " · Open Browser"
-                : performanceMeter.meter?.readout ?? text
+            Controls.ToolTip.text: {
+                if (hovered && tile.control.icon === "clock")
+                    return Qt.formatTime(root.now, Qt.locale().timeFormat(Locale.ShortFormat)) + " · Open Browser";
+                if (hovered && tile.control.icon === "performance")
+                    return (overlay.item as MeterFace)?.meter?.readout ?? text;
+                return text;
+            }
             onClicked: root.openUtility(tile.control.action, tile)
         }
     }
@@ -366,16 +393,13 @@ PlasmoidItem {
                                     text: desktops.desktopNames[index]
 
                                     function startRename(): void {
-                                        nameEditor.text = text;
                                         editing = true;
-                                        nameEditor.forceActiveFocus();
-                                        nameEditor.selectAll();
                                     }
 
-                                    function finishRename(commit: bool): void {
-                                        const name = nameEditor.text.trim();
+                                    function finishRename(value: string): void {
+                                        const name = value.trim();
                                         editing = false;
-                                        if (commit && name.length > 0 && name !== text) {
+                                        if (name.length > 0 && name !== text) {
                                             root.call("org.kde.KWin", "/VirtualDesktopManager",
                                                       "org.kde.KWin.VirtualDesktopManager",
                                                       "setDesktopName", "(ss)", [String(modelData), name]);
@@ -418,24 +442,30 @@ PlasmoidItem {
                                         }
                                     }
 
-                                    Controls.TextField {
-                                        id: nameEditor
+                                    Loader {
                                         anchors.fill: parent
                                         anchors.margins: 2
-                                        visible: workspaceButton.editing
-                                        padding: 3
-                                        color: "#191823"
-                                        font.family: "B&H Lucida"
-                                        font.pixelSize: 13
-                                        Accessible.name: "Workspace name"
-                                        background: Bevel { color: "#fff7e9"; inset: true }
-                                        onAccepted: workspaceButton.finishRename(true)
-                                        onActiveFocusChanged: {
-                                            if (!activeFocus && workspaceButton.editing) {
-                                                workspaceButton.editing = false;
-                                            }
+                                        active: workspaceButton.editing
+                                        onLoaded: {
+                                            const editor = item as Controls.TextField;
+                                            editor.text = workspaceButton.text;
+                                            editor.forceActiveFocus();
+                                            editor.selectAll();
                                         }
-                                        Keys.onEscapePressed: workspaceButton.finishRename(false)
+                                        sourceComponent: Controls.TextField {
+                                            padding: 3
+                                            color: "#191823"
+                                            font.family: "B&H Lucida"
+                                            font.pixelSize: 13
+                                            Accessible.name: "Workspace name"
+                                            background: Bevel { color: "#fff7e9"; inset: true }
+                                            onAccepted: workspaceButton.finishRename(text)
+                                            onActiveFocusChanged: {
+                                                if (!activeFocus && workspaceButton.editing)
+                                                    workspaceButton.editing = false;
+                                            }
+                                            Keys.onEscapePressed: workspaceButton.finishRename("")
+                                        }
                                     }
 
                                     background: Bevel {
@@ -639,24 +669,27 @@ PlasmoidItem {
         width: 280
         height: 240
 
-        mainItem: Bevel {
-            edge: 2
-            ColumnLayout {
-                anchors.fill: parent
-                anchors.margins: 7
-                Controls.Label {
-                    Layout.fillWidth: true
-                    text: Qt.formatDate(root.now, "MMMM yyyy")
-                    horizontalAlignment: Text.AlignHCenter
-                    color: "#191823"
-                }
-                Controls.DayOfWeekRow { Layout.fillWidth: true; locale: month.locale }
-                Controls.MonthGrid {
-                    id: month
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    month: root.now.getMonth()
-                    year: root.now.getFullYear()
+        mainItem: Loader {
+            active: calendar.visible
+            sourceComponent: Bevel {
+                edge: 2
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.margins: 7
+                    Controls.Label {
+                        Layout.fillWidth: true
+                        text: Qt.formatDate(root.now, "MMMM yyyy")
+                        horizontalAlignment: Text.AlignHCenter
+                        color: "#191823"
+                    }
+                    Controls.DayOfWeekRow { Layout.fillWidth: true; locale: month.locale }
+                    Controls.MonthGrid {
+                        id: month
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        month: root.now.getMonth()
+                        year: root.now.getFullYear()
+                    }
                 }
             }
         }

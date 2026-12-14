@@ -2,14 +2,14 @@
 set -euo pipefail
 
 usage() {
-    printf '%s\n' 'Usage: solaris-cde-apply [--desktop-only | --session-defaults | --apps-only | --firefox-only | --vivaldi-only | --sound-only | --with-login]'
+    printf '%s\n' 'Usage: solaris-cde-apply [--desktop-only | --session-defaults | --apps-only | --firefox-only | --vivaldi-only | --sound-only | --lightweight-overview | --standard-overview | --with-login]'
 }
 
 mode=${1:-}
 if [[ $# -gt 1 ]]; then usage >&2; exit 2; fi
 case "$mode" in
     -h|--help) usage; exit 0 ;;
-    ''|--desktop-only|--session-defaults|--apps-only|--firefox-only|--vivaldi-only|--sound-only|--with-login) ;;
+    ''|--desktop-only|--session-defaults|--apps-only|--firefox-only|--vivaldi-only|--sound-only|--lightweight-overview|--standard-overview|--with-login) ;;
     *) usage >&2; exit 2 ;;
 esac
 if (( EUID == 0 )); then
@@ -36,6 +36,9 @@ if [[ "$mode" == --vivaldi-only ]]; then
 fi
 if [[ "$mode" == --sound-only ]]; then
     exec python "$share/configure.py" sound
+fi
+if [[ "$mode" == --lightweight-overview || "$mode" == --standard-overview ]]; then
+    exec python "$share/configure.py" "${mode#--}"
 fi
 if [[ "$mode" == --session-defaults ]]; then
     python "$share/configure.py" session-defaults
