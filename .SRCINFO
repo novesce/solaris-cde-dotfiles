@@ -1,7 +1,7 @@
 pkgbase = solaris-cde-dotfiles
 	pkgdesc = Solaris CDE appearance, Front Panel and app themes for Plasma 6
 	pkgver = 1.4.2
-	pkgrel = 15
+	pkgrel = 18
 	url = https://github.com/novesce/solaris-cde-dotfiles
 	install = solaris-cde-dotfiles.install
 	arch = any
@@ -39,6 +39,7 @@ pkgbase = solaris-cde-dotfiles
 	optdepends = print-manager: printer control in the Front Panel
 	optdepends = vivaldi: apply the included browser theme
 	optdepends = firefox: apply the browser theme and website pixel fonts
+	optdepends = firefox-nightly-bin: apply the browser theme and website pixel fonts to Nightly
 	optdepends = spotify: use the included Spotify theme
 	optdepends = spicetify-cli: apply the Spotify theme
 	optdepends = hyfetch: render the optional trans preset

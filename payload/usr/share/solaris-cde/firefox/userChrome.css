@@ -69,11 +69,67 @@
         border-radius: 0 !important;
     }
 
-    :root:not([privatebrowsingmode="temporary"]) #navigator-toolbox .titlebar-button:not(:hover, :active) {
-        background: var(--cde-panel) !important;
-        color: var(--cde-ink) !important;
-        border-radius: 0 !important;
-        box-shadow: var(--cde-raised) !important;
+    :root[customtitlebar]:not([privatebrowsingmode="temporary"], [inFullscreen], [popup-window], [taskbartab]) {
+        /* Gecko groups the Linux controls on one side. Reserve room for Close on the left. */
+        #toolbar-menubar:not([collapsed]):not([autohide][inactive]),
+        #navigator-toolbox:not([tabs-hidden]) > #TabsToolbar,
+        #navigator-toolbox[tabs-hidden] > #nav-bar {
+            position: relative;
+            padding-left: 25px !important;
+
+            > .titlebar-buttonbox-container {
+                position: static !important;
+                order: 1000 !important;
+                margin-left: auto !important;
+                margin-right: 2px !important;
+            }
+
+            > .titlebar-buttonbox-container:-moz-locale-dir(rtl) {
+                order: -1 !important;
+            }
+
+            .titlebar-buttonbox {
+                position: static !important;
+                flex-direction: row !important;
+                align-items: center !important;
+                direction: ltr;
+            }
+
+            .titlebar-close {
+                position: absolute !important;
+                left: 3px !important;
+                top: calc(50% - 9px) !important;
+                margin: 0 !important;
+                z-index: 2;
+            }
+        }
+
+        /* The Aurorae sprites contain active and inactive rows of 20 × 18 states. */
+        #navigator-toolbox .titlebar-button {
+            box-sizing: border-box !important;
+            width: 20px !important;
+            min-width: 20px !important;
+            height: 18px !important;
+            min-height: 18px !important;
+            padding: 0 !important;
+            margin-inline: 1px !important;
+            appearance: none !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            opacity: 1 !important;
+            background: transparent var(--cde-caption) no-repeat var(--cde-caption-x, 0px)
+                var(--cde-caption-y, 0px) / 60px 36px !important;
+        }
+
+        #navigator-toolbox .titlebar-button > .toolbarbutton-icon { opacity: 0 !important; }
+        #navigator-toolbox .titlebar-close { --cde-caption: url("solaris-cde-buttons/close.svg"); }
+        #navigator-toolbox .titlebar-min { --cde-caption: url("solaris-cde-buttons/minimize.svg"); order: 0 !important; }
+        #navigator-toolbox .titlebar-max { --cde-caption: url("solaris-cde-buttons/maximize.svg"); order: 1 !important; }
+        #navigator-toolbox .titlebar-restore { --cde-caption: url("solaris-cde-buttons/restore.svg"); order: 1 !important; }
+        #navigator-toolbox .titlebar-button:hover { --cde-caption-x: -20px; }
+        #navigator-toolbox .titlebar-button:active { --cde-caption-x: -40px; }
+        &:-moz-window-inactive #navigator-toolbox .titlebar-button { --cde-caption-y: -18px; }
     }
 
     :root:not([privatebrowsingmode="temporary"]) :is(#nav-bar, #PersonalToolbar)

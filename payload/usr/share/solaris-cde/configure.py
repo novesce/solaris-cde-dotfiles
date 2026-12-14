@@ -236,6 +236,9 @@ def firefox_styles(defaults_only):
     css = (ASSETS / "vivaldi" / "web-fonts" / "web-fonts.css").read_text(encoding="utf-8")
     web_only = '@-moz-document url-prefix("http://"), url-prefix("https://") {\n' + css + "}\n"
     interface = (ASSETS / "firefox" / "userChrome.css").read_text(encoding="utf-8")
+    button_assets = ASSETS.parent / "aurorae" / "themes" / "solaris-cde-default"
+    buttons = {name + ".svg": (button_assets / (name + ".svg")).read_text(encoding="utf-8")
+               for name in ("close", "minimize", "maximize", "restore")}
     styles = (("userContent.css", "solaris-cde-web-fonts.css", web_only),
               ("userChrome.css", "solaris-cde-interface.css", interface))
     titlebar_key = "browser.tabs.inTitlebar"
@@ -248,6 +251,10 @@ def firefox_styles(defaults_only):
         initialize = any(not (chrome / name).is_file() for _, name, _ in styles)
         for filename, name, css in styles:
             firefox_stylesheet(chrome / filename, chrome / name, css, backup, defaults_only)
+        for filename, svg in buttons.items():
+            asset = chrome / "solaris-cde-buttons" / filename
+            if not asset.is_file() or asset.read_text(encoding="utf-8") != svg:
+                write_text(asset.resolve(), svg)
         original_prefs = prefs.read_text(encoding="utf-8") if prefs.is_file() else ""
         updated = original_prefs
         for key, value in preferences.items():
@@ -285,9 +292,9 @@ def firefox_stylesheet(path, stylesheet, css, backup, defaults_only):
 
 
 def firefox(defaults_only=False):
-    if not shutil.which("firefox"):
+    if not any(shutil.which(binary) for binary in ("firefox", "firefox-nightly")):
         if not defaults_only:
-            print("Firefox is optional. Install it and open it once to create a profile.")
+            print("Open Firefox or Firefox Nightly once to create a profile before applying the theme.")
         return
     STATE.mkdir(parents=True, exist_ok=True)
     with (STATE / "browser-fonts.lock").open("a") as lock:
